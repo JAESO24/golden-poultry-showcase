@@ -7,19 +7,7 @@ import { Label } from '@/components/ui/label';
 import { MapPin, Mail, Phone, Clock, Send } from 'lucide-react';
 import { CONTACT_INFO } from '@/lib/constants';
 import { useToast } from '@/hooks/use-toast';
-import { MapContainer, TileLayer, Marker, Popup, MapContainerProps } from 'react-leaflet';
-import type { LatLngExpression } from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import L from 'leaflet';
-
-// Fix for default marker icon
-delete (L.Icon.Default.prototype as any)._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
-  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
-});
-
+import Map from '@/components/Map';
 export default function Contact() {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
@@ -129,23 +117,12 @@ export default function Contact() {
             </Card>
 
             {/* Map */}
-            <div className="h-64 rounded-xl overflow-hidden shadow-card bg-muted">
-              <MapContainer 
-                {...({
-                  center: [CONTACT_INFO.location.lat, CONTACT_INFO.location.lng],
-                  zoom: 13,
-                  scrollWheelZoom: false,
-                  className: "h-full w-full"
-                } as any)}
-              >
-                <TileLayer
-                  {...({ url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" } as any)}
-                />
-                <Marker {...({ position: [CONTACT_INFO.location.lat, CONTACT_INFO.location.lng] } as any)}>
-                  <Popup>Volailles d'Or</Popup>
-                </Marker>
-              </MapContainer>
-            </div>
+            <Map 
+              center={[CONTACT_INFO.location.lat, CONTACT_INFO.location.lng]}
+              zoom={13}
+              className="h-64 rounded-xl shadow-card"
+              markerText="Volailles d'Or"
+            />
           </div>
 
           {/* Contact Form */}

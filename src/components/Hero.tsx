@@ -16,9 +16,9 @@ export default function Hero() {
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src={heroImage} 
-          alt="Volailles d'Or" 
+        <img
+          src={heroImage}
+          alt="Volailles d'Or"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/60 dark:from-background/98 dark:via-background/90 dark:to-background/70" />
@@ -33,27 +33,27 @@ export default function Hero() {
             </span>
             <br />
             <span className="text-foreground">
-              L'Excellence Avicole en Côte d'Ivoire
+              Vous servir de la volaille comme de l'or
             </span>
           </h1>
-          
+
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl">
-            Fournisseur de confiance en produits avicoles de qualité supérieure. 
+            Fournisseur de confiance en produits avicoles de qualité supérieure.
             Des volailles saines pour votre satisfaction.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button 
-              size="lg" 
+            <Button
+              size="lg"
               onClick={scrollToProducts}
               className="bg-gradient-primary hover:opacity-90 text-white shadow-elegant group"
             >
               Découvrir nos produits
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </Button>
-            
-            <Button 
-              size="lg" 
+
+            <Button
+              size="lg"
               variant="outline"
               onClick={openWhatsApp}
               className="border-primary text-primary hover:bg-primary hover:text-white group"

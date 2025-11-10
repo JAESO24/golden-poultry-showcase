@@ -3,18 +3,16 @@ import { LucideIcon } from 'lucide-react';
 
 // Contact Info
 export const CONTACT_INFO = {
-  phone: '+225 07 77 02 05 99',
-  whatsapp: '2250777020599',
-  email: 'kouassijunior614@gmail.com',
+  phone: '+225 05 74 09 99 99',
+  whatsapp: '2250574099999',
+  email: 'volailledor@gmail.com',
   address: 'Abidjan, Côte d\'Ivoire',
   hours: {
-    weekdays: 'Lundi - Vendredi : 8h - 18h',
-    saturday: 'Samedi : 8h - 14h',
-    sunday: 'Dimanche : Fermé',
+    weekdays: 'Lundi - Vendredi : 8h - 17h',
   },
   location: {
-    lat: 5.36,
-    lng: -4.0083,
+    lat: 5.359952,
+    lng: -4.008256,
   },
 };
 

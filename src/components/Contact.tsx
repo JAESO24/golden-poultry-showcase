@@ -8,45 +8,80 @@ import { MapPin, Mail, Phone, Clock, Send } from 'lucide-react';
 import { CONTACT_INFO } from '@/lib/constants';
 import { useToast } from '@/hooks/use-toast';
 import Map from '@/components/Map';
+
 export default function Contact() {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    message: ''
+    message: '',
   });
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    // Basic validation
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const validateForm = () => {
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       toast({
-        title: "Erreur",
-        description: "Veuillez remplir tous les champs obligatoires",
-        variant: "destructive"
+        title: 'Erreur',
+        description: 'Veuillez remplir tous les champs obligatoires.',
+        variant: 'destructive',
       });
-      return;
+      return false;
     }
 
-    // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
       toast({
-        title: "Erreur",
-        description: "Veuillez entrer une adresse email valide",
-        variant: "destructive"
+        title: 'Erreur',
+        description: 'Veuillez entrer une adresse email valide.',
+        variant: 'destructive',
       });
-      return;
+      return false;
     }
 
-    toast({
-      title: "Message envoyé !",
-      description: "Nous vous répondrons dans les plus brefs délais."
-    });
-    
-    setFormData({ name: '', email: '', phone: '', message: '' });
+    return true;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    setIsLoading(true);
+    try {
+      const response = await fetch('http://localhost:8080/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+      if (response.ok) {
+        toast({
+          title: 'Message envoyé ✅',
+          description: 'Votre message a été transmis avec succès. Nous vous répondrons sous peu.',
+        });
+        setFormData({ name: '', email: '', phone: '', message: '' });
+      } else {
+        toast({
+          title: 'Erreur',
+          description: data.error || 'Une erreur est survenue lors de l’envoi.',
+          variant: 'destructive',
+        });
+      }
+    } catch (error) {
+      toast({
+        title: 'Erreur serveur',
+        description: 'Impossible d’envoyer le message pour le moment.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -54,126 +89,90 @@ export default function Contact() {
       <div className="container mx-auto px-4 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-gradient-primary bg-clip-text text-transparent">
-              Contactez-nous
-            </span>
+            <span className="bg-gradient-primary bg-clip-text text-transparent">Contactez-nous</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Notre équipe est à votre écoute
           </p>
         </div>
-
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Info */}
           <div className="space-y-6">
-            <Card className="p-6 bg-card/80 backdrop-blur">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-lg bg-gradient-primary flex items-center justify-center flex-shrink-0">
-                  <MapPin className="h-6 w-6 text-white" />
+            {[
+              { icon: MapPin, title: 'Adresse', content: CONTACT_INFO.address },
+              { icon: Phone, title: 'Téléphone & WhatsApp', content: CONTACT_INFO.phone },
+              { icon: Mail, title: 'Email', content: CONTACT_INFO.email },
+              { icon: Clock, title: 'Horaires', content: CONTACT_INFO.hours.weekdays },
+            ].map(({ icon: Icon, title, content }) => (
+              <Card key={title} className="p-6 bg-card/80 backdrop-blur">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-gradient-primary flex items-center justify-center flex-shrink-0">
+                    <Icon className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg mb-1">{title}</h3>
+                    <p className="text-muted-foreground text-sm">{content}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-1">Adresse</h3>
-                  <p className="text-muted-foreground">{CONTACT_INFO.address}</p>
-                </div>
-              </div>
-            </Card>
-
-            <Card className="p-6 bg-card/80 backdrop-blur">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-lg bg-gradient-primary flex items-center justify-center flex-shrink-0">
-                  <Phone className="h-6 w-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-1">Téléphone & WhatsApp</h3>
-                  <p className="text-muted-foreground">{CONTACT_INFO.phone}</p>
-                </div>
-              </div>
-            </Card>
-
-            <Card className="p-6 bg-card/80 backdrop-blur">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-lg bg-gradient-primary flex items-center justify-center flex-shrink-0">
-                  <Mail className="h-6 w-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-1">Email</h3>
-                  <p className="text-muted-foreground">{CONTACT_INFO.email}</p>
-                </div>
-              </div>
-            </Card>
-
-            <Card className="p-6 bg-card/80 backdrop-blur">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-lg bg-gradient-primary flex items-center justify-center flex-shrink-0">
-                  <Clock className="h-6 w-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-1">Horaires</h3>
-                  <p className="text-muted-foreground text-sm">{CONTACT_INFO.hours.weekdays}</p>
-                  <p className="text-muted-foreground text-sm">{CONTACT_INFO.hours.saturday}</p>
-                  <p className="text-muted-foreground text-sm">{CONTACT_INFO.hours.sunday}</p>
-                </div>
-              </div>
-            </Card>
-
-            {/* Map */}
-            <Map 
+              </Card>
+            ))}
+            <Map
               center={[CONTACT_INFO.location.lat, CONTACT_INFO.location.lng]}
               zoom={13}
               className="h-64 rounded-xl shadow-card"
               markerText="Volailles d'Or"
             />
           </div>
-
           {/* Contact Form */}
           <Card className="p-8 bg-card/80 backdrop-blur">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <Label htmlFor="name">Nom complet *</Label>
-                <Input 
+                <Input
                   id="name"
+                  name="name"
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  onChange={handleInputChange}
                   placeholder="Votre nom"
                   required
                   maxLength={100}
                   className="mt-2"
                 />
               </div>
-
               <div>
                 <Label htmlFor="email">Email *</Label>
-                <Input 
+                <Input
                   id="email"
+                  name="email"
                   type="email"
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  onChange={handleInputChange}
                   placeholder="votre@email.com"
                   required
                   maxLength={255}
                   className="mt-2"
                 />
               </div>
-
               <div>
                 <Label htmlFor="phone">Téléphone</Label>
-                <Input 
+                <Input
                   id="phone"
+                  name="phone"
                   type="tel"
                   value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  onChange={handleInputChange}
                   placeholder="+225 XX XX XX XX XX"
                   maxLength={20}
                   className="mt-2"
                 />
               </div>
-
               <div>
                 <Label htmlFor="message">Message *</Label>
-                <Textarea 
+                <Textarea
                   id="message"
+                  name="message"
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  onChange={handleInputChange}
                   placeholder="Votre message..."
                   required
                   maxLength={1000}
@@ -181,14 +180,14 @@ export default function Contact() {
                   className="mt-2"
                 />
               </div>
-
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
                 className="w-full bg-gradient-primary hover:opacity-90 text-white shadow-elegant"
                 size="lg"
+                disabled={isLoading}
               >
                 <Send className="mr-2 h-5 w-5" />
-                Envoyer le message
+                {isLoading ? 'Envoi...' : 'Envoyer le message'}
               </Button>
             </form>
           </Card>

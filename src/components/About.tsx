@@ -1,8 +1,8 @@
 import { Card } from '@/components/ui/card';
-import { STATS } from '@/lib/constants';
 import { motion, easeOut } from 'framer-motion';
+import { FaSeedling, FaLeaf, FaUsers } from 'react-icons/fa'; // Added imports for icons
 import aboutImage from '@/assets/about-image.jpg';
-import founderOfficeImage from '@/assets/founder-office.jpg'; // mur jaune (photo de profil)
+import founderOfficeImage from '@/assets/founder-office.jpg'; // mur jaune
 import founderSpeakingImage from '@/assets/founder-speaking.jpg';
 import founderEventImage from '@/assets/founder-event.jpg';
 
@@ -26,6 +26,13 @@ const hoverEffect = {
   scale: 1.05,
   transition: { duration: 0.4, ease: easeOut },
 };
+
+// === STATS actualisées (si tu ne veux pas les importer de constants.ts)
+const STATS = [
+  { value: '+5', label: 'Années d’expérience' },
+  { value: '+2000', label: 'Volailles élevées / mois' },
+  { value: '+150', label: 'Clients satisfaits' },
+];
 
 export default function About() {
   return (
@@ -57,7 +64,7 @@ export default function About() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
             </motion.div>
 
-            {/* Galerie d'images du fondateur (agrandies, sans mur jaune) */}
+            {/* Galerie d'images du fondateur */}
             <motion.div
               className="grid grid-cols-2 gap-6 w-full"
               variants={staggerChildren}
@@ -93,7 +100,7 @@ export default function About() {
           </motion.div>
 
           {/* === COLONNE DROITE : Texte === */}
-          <div className="space-y-10">
+          <motion.div className="space-y-10">
             {/* Titre et présentation */}
             <motion.div variants={fadeIn}>
               <h2 className="text-4xl md:text-5xl font-bold mb-5 leading-tight">
@@ -104,14 +111,14 @@ export default function About() {
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
                 Fondée à Abidjan par <strong>Armel Omar Mah Zalet</strong>,{' '}
-                <strong>Volailles d'Or</strong> est une entreprise ivoirienne pionnière dans la
-                production et la distribution de volailles fraîches et bio.
+                <strong>Volailles d'Or</strong> est une entreprise ivoirienne pionnière
+                dans la production et la distribution de volailles fraîches et bio.
                 Fidèle à sa devise <em>"Vous servir de la volaille comme de l'or"</em>,
                 elle prône l’excellence, la durabilité et l’autonomie alimentaire locale.
               </p>
             </motion.div>
 
-            {/* Bloc fondateur avec image du mur jaune */}
+            {/* Bloc fondateur */}
             <motion.div
               className="bg-card/50 backdrop-blur-md rounded-2xl p-6 shadow-md border border-border/40 flex items-start gap-6"
               variants={slideInLeft}
@@ -130,12 +137,33 @@ export default function About() {
                   Armel Omar Mah Zalet — Directeur Général
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Visionnaire et formateur reconnu, il s’investit dans le développement d’une aviculture
-                  ivoirienne moderne. Sous sa direction, Volailles d’Or a remporté plusieurs distinctions
-                  en 2024 pour l’innovation agricole et l’excellence entrepreneuriale.
-                  Sa philosophie : <em>"Servir la volaille comme de l’or, c’est honorer nos clients et notre terre."</em>
+                  Visionnaire et formateur reconnu, il s’investit dans le développement
+                  d’une aviculture ivoirienne moderne. Sous sa direction, Volailles d’Or
+                  a remporté plusieurs distinctions en 2024 pour l’innovation agricole
+                  et l’excellence entrepreneuriale. Sa philosophie :
+                  <em> "Servir la volaille comme de l’or, c’est honorer nos clients et notre terre."</em>
                 </p>
               </div>
+            </motion.div>
+
+            {/* Qui sommes-nous ? */}
+            <motion.div className="space-y-4" variants={fadeIn}>
+              <h3 className="text-xl font-semibold mb-2 text-primary">Qui sommes-nous ?</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                Créée en <strong>2019</strong> à Abidjan, <strong>Volailles d’Or</strong> œuvre depuis plus de <strong>5 ans</strong>
+                pour transformer l’aviculture ivoirienne. Née de la passion d’un jeune entrepreneur
+                pour l’agriculture moderne et durable, l’entreprise s’est donnée pour mission
+                de révolutionner le secteur avicole en alliant <em>innovation, qualité</em> et <em>respect de l’environnement</em>.
+              </p>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                Grâce à une équipe dynamique et à des partenariats solides avec des acteurs du monde agricole,
+                Volailles d’Or contribue à renforcer la sécurité alimentaire et à promouvoir
+                l’emploi des jeunes dans le domaine de l’élevage.
+              </p>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                Aujourd’hui, Volailles d’Or s’impose comme une <strong>référence nationale</strong> dans la production
+                et la distribution de volailles de qualité en Côte d’Ivoire.
+              </p>
             </motion.div>
 
             {/* Mission & Valeurs */}
@@ -143,39 +171,55 @@ export default function About() {
               <div>
                 <h3 className="text-xl font-semibold mb-2 text-primary">Notre Mission</h3>
                 <p className="text-muted-foreground text-sm">
-                  Offrir des volailles bio d’excellence à Abidjan et dans tout le pays,
-                  tout en formant la jeunesse ivoirienne aux bonnes pratiques d’élevage durable.
+                  Offrir à chaque foyer ivoirien des volailles saines, nutritives et élevées
+                  dans le respect du bien-être animal et des normes environnementales,
+                  tout en soutenant la formation et l’insertion professionnelle des jeunes
+                  dans le secteur agricole.
                 </p>
               </div>
               <div>
                 <h3 className="text-xl font-semibold mb-2 text-primary">Nos Valeurs</h3>
-                <p className="text-muted-foreground text-sm">
-                  Qualité, intégrité, durabilité et innovation — chaque produit Volailles d’Or
-                  incarne ces principes, du poulailler à votre table.
-                </p>
+                <ul className="text-muted-foreground text-sm list-disc pl-5 space-y-1">
+                  <li><strong>Qualité :</strong> Des produits frais, traçables et respectueux de la santé.</li>
+                  <li><strong>Intégrité :</strong> Une transparence totale dans nos pratiques et partenariats.</li>
+                  <li><strong>Durabilité :</strong> Une production responsable pour préserver nos ressources.</li>
+                  <li><strong>Innovation :</strong> Des techniques modernes au service d’une aviculture performante.</li>
+                  <li><strong>Engagement social :</strong> Valoriser les talents locaux et créer des opportunités pour la jeunesse.</li>
+                </ul>
               </div>
             </motion.div>
 
             {/* Statistiques */}
-            <motion.div className="grid grid-cols-3 gap-4" variants={fadeIn}>
-              {STATS.map((stat, index) => (
-                <motion.div
+            <motion.div
+              variants={fadeIn}
+              className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-16 text-center w-full"
+            >
+              {[
+                { icon: <FaSeedling />, value: "+5", label: "Années d’expérience" },
+                { icon: <FaLeaf />, value: "+2000", label: "Volailles élevées / mois" },
+                { icon: <FaUsers />, value: "+150", label: "Clients satisfaits" },
+              ].map((item, index) => (
+                <div
                   key={index}
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.3 }}
+                  className="flex flex-col justify-center items-center bg-white dark:bg-gray-900 shadow-sm rounded-2xl p-8 w-full h-full border border-gray-100 dark:border-gray-800 hover:shadow-md transition-shadow"
                 >
-                  <Card className="p-5 text-center bg-card/60 backdrop-blur-sm border border-border/40 rounded-xl shadow-sm">
-                    <div className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-1">
-                      {stat.value}
-                    </div>
-                    <div className="text-xs text-muted-foreground uppercase tracking-wide">
-                      {stat.label}
-                    </div>
-                  </Card>
-                </motion.div>
+                  <div className="text-amber-500 text-3xl mb-2">{item.icon}</div>
+                  <p className="font-bold text-2xl text-amber-600">{item.value}</p>
+                  <p className="text-muted-foreground uppercase text-xs md:text-sm tracking-wide">
+                    {item.label}
+                  </p>
+                </div>
               ))}
             </motion.div>
-          </div>
+
+            {/* ===== PHRASE FINALE ===== */}
+            <motion.p
+              variants={fadeIn}
+              className="text-center italic text-sm text-muted-foreground mt-10 md:mt-12"
+            >
+              “Volailles d’Or — vous servir de la volaille comme de l’or.”
+            </motion.p>
+          </motion.div>
         </motion.div>
       </div>
     </section>

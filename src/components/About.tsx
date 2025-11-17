@@ -1,10 +1,10 @@
 import { Card } from '@/components/ui/card';
 import { motion, easeOut } from 'framer-motion';
-import { FaSeedling, FaLeaf, FaUsers } from 'react-icons/fa'; // Added imports for icons
+import { FaSeedling, FaLeaf, FaUsers } from 'react-icons/fa';
+import ImagePintade from '@/assets/Image-pintade.png';
+import ImageDinde from '@/assets/Image-dinde.jpeg';
 import aboutImage from '@/assets/about-image.jpg';
-import founderOfficeImage from '@/assets/founder-office.jpg'; // mur jaune
 import founderSpeakingImage from '@/assets/founder-speaking.jpg';
-import founderEventImage from '@/assets/founder-event.jpg';
 
 // Variantes d’animation
 const fadeIn = {
@@ -75,8 +75,8 @@ export default function About() {
                 whileHover={hoverEffect}
               >
                 <img
-                  src={founderSpeakingImage}
-                  alt="Armel Omar Mah Zalet en conférence sur l'aviculture"
+                  src={ImagePintade}
+                  alt="Élevage de pintades à Volailles d'Or"
                   className="w-full h-[280px] object-cover rounded-2xl"
                   onError={(e) => { e.currentTarget.src = '/fallback-event.jpg'; }}
                 />
@@ -89,8 +89,8 @@ export default function About() {
                 whileHover={hoverEffect}
               >
                 <img
-                  src={founderEventImage}
-                  alt="Armel Omar Mah Zalet lors d'une visite terrain"
+                  src={ImageDinde}
+                  alt="Élevage de dindes à Volailles d'Or"
                   className="w-full h-[280px] object-cover rounded-2xl"
                   onError={(e) => { e.currentTarget.src = '/fallback-event.jpg'; }}
                 />
@@ -110,7 +110,7 @@ export default function About() {
                 </span>
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Fondée à Abidjan par <strong>Armel Omar Mah Zalet</strong>,{' '}
+                Fondée à Abidjan par <a href="https://facebook.com/armelomar" target="_blank" rel="noopener noreferrer"><strong>Armel Omar Mah Zalet</strong></a>,{' '}
                 <strong>Volailles d'Or</strong> est une entreprise ivoirienne pionnière
                 dans la production et la distribution de volailles fraîches et bio.
                 Fidèle à sa devise <em>"Vous servir de la volaille comme de l'or"</em>,
@@ -125,8 +125,8 @@ export default function About() {
               whileHover={{ scale: 1.02 }}
             >
               <motion.img
-                src={founderOfficeImage}
-                alt="Armel Omar Mah Zalet au bureau, mur jaune"
+                src={founderSpeakingImage}
+                alt="Armel Omar Mah Zalet avec casquette"
                 className="w-24 h-24 rounded-full object-cover shadow-lg flex-shrink-0"
                 whileHover={{ scale: 1.1 }}
                 transition={{ duration: 0.3 }}
@@ -134,7 +134,7 @@ export default function About() {
               />
               <div>
                 <h3 className="text-xl font-semibold mb-2 text-primary">
-                  Armel Omar Mah Zalet — Directeur Général
+                  <a href="https://facebook.com/armelomar" target="_blank" rel="noopener noreferrer">Armel Omar Mah Zalet</a> — Directeur Général
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   Visionnaire et formateur reconnu, il s’investit dans le développement
@@ -150,8 +150,9 @@ export default function About() {
             <motion.div className="space-y-4" variants={fadeIn}>
               <h3 className="text-xl font-semibold mb-2 text-primary">Qui sommes-nous ?</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                Créée en <strong>2019</strong> à Abidjan, <strong>Volailles d’Or</strong> œuvre depuis plus de <strong>5 ans</strong>
-                pour transformer l’aviculture ivoirienne. Née de la passion d’un jeune entrepreneur
+                Créée en <strong>2019</strong> à Abidjan, <strong>Volailles d'Or</strong> œuvre depuis plus de <strong>5 ans</strong>
+                pour transformer l’aviculture ivoirienne. Née de la passion d’un jeune entrepreneur,
+                <a href="https://facebook.com/armelomar" target="_blank" rel="noopener noreferrer"><strong>Armel Omar Mah Zalet</strong></a>,
                 pour l’agriculture moderne et durable, l’entreprise s’est donnée pour mission
                 de révolutionner le secteur avicole en alliant <em>innovation, qualité</em> et <em>respect de l’environnement</em>.
               </p>

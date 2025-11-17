@@ -1,15 +1,20 @@
 // components/Products.tsx
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Beef, Package, Scissors, Egg } from 'lucide-react';
-import { PRODUCTS, iconMap } from '@/lib/constants';
+import { PRODUCTS } from '@/lib/constants';
 
-// Map string keys from iconMap to actual lucide-react components
-const lucideIconMap = {
-  Beef,
-  Package,
-  Scissors,
-  Egg,
+// Importez les images
+import pouletsImage from '@/assets/products/Poulets.jpg';
+import pintadesImage from '@/assets/products/Pintades.png';
+import dindesImage from '@/assets/products/dindes.jpg';
+import autresVolaillesImage from '@/assets/products/autres-volailles.jpg';
+
+// Associez les images aux catégories
+const categoryImages = {
+  Poulets: pouletsImage,
+  Pintades: pintadesImage,
+  Dindes: dindesImage,
+  'Autres volailles': autresVolaillesImage,
 };
 
 export default function Products() {
@@ -30,16 +35,20 @@ export default function Products() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {PRODUCTS.map((category) => {
-            const CategoryIcon = lucideIconMap[iconMap[category.icon as keyof typeof iconMap] as keyof typeof lucideIconMap];
             return (
               <Card
                 key={category.category}
                 className="max-w-md mx-auto group hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 bg-card/80 backdrop-blur-sm"
               >
                 <CardHeader className="p-4 sm:p-5">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-gradient-primary flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-105 transition-transform">
-                    <CategoryIcon className="h-5 w-5 sm:h-7 sm:w-7 text-white" />
-                  </div>
+                  {/* Image en haut */}
+                  {categoryImages[category.category] && (
+                    <img
+                      src={categoryImages[category.category]}
+                      alt={category.category}
+                      className="w-full h-32 object-cover rounded-lg mb-4"
+                    />
+                  )}
                   <CardTitle className="flex items-center justify-between text-base sm:text-lg">
                     {category.category}
                     <Badge

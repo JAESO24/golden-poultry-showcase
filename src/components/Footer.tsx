@@ -10,15 +10,14 @@ const navigation = {
     { name: 'Contact', href: '#contact' }
   ],
   products: [
-    { name: 'Volailles', href: '#products' },
-    { name: 'Aliments', href: '#products' },
-    { name: 'Découpes', href: '#products' },
-    { name: 'Poussins', href: '#products' }
+    { name: 'Poulets', href: '#products' },
+    { name: 'Pintades', href: '#products' },
+    { name: 'Dindes', href: '#products' },
+    { name: 'Autres Volailles', href: '#products' }
   ],
   social: [
-    { name: 'Facebook', icon: Facebook, href: '#' },
-    { name: 'Instagram', icon: Instagram, href: '#' },
-    { name: 'LinkedIn', icon: Linkedin, href: '#' }
+    { name: 'Facebook', icon: Facebook, href: 'https://web.facebook.com/volaillesdor' },
+    { name: 'Instagram', icon: Instagram, href: 'https://www.instagram.com/volailles_dor/' },
   ]
 };
 
@@ -43,7 +42,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-muted-foreground text-sm">
-              L'excellence avicole en Côte d'Ivoire. 
+              L'excellence avicole en Côte d'Ivoire.
               Qualité, fraîcheur et service depuis plus de 10 ans.
             </p>
           </div>

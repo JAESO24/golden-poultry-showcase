@@ -1,22 +1,17 @@
 // lib/constants.ts
 import { LucideIcon } from 'lucide-react';
 
-// Contact Info
+// === CONTACT INFO ===
 export const CONTACT_INFO = {
   phone: '+225 05 74 09 99 99',
   whatsapp: '2250574099999',
   email: 'volailledor@gmail.com',
   address: 'Abidjan, Côte d\'Ivoire',
-  hours: {
-    weekdays: 'Lundi - Vendredi : 8h - 17h',
-  },
-  location: {
-    lat: 5.359952,
-    lng: -4.008256,
-  },
+  hours: { weekdays: 'Lundi - Vendredi : 8h - 17h' },
+  location: { lat: 5.359952, lng: -4.008256 },
 };
 
-// Product Interfaces
+// === INTERFACES ===
 export interface Product {
   id: string;
   name: string;
@@ -32,7 +27,7 @@ export interface ProductCategory {
   items: Product[];
 }
 
-// Icon Map
+// === ICON MAP — toutes les icônes nécessaires ===
 export const iconMap = {
   Beef: 'Beef',
   Package: 'Package',
@@ -42,9 +37,14 @@ export const iconMap = {
   Book: 'Book',
   UserCheck: 'UserCheck',
   ShoppingCart: 'ShoppingCart',
-};
+  ClipboardList: 'ClipboardList',
+  Building2: 'Building2',
+  Baby: 'Baby',
+  Lightbulb: 'Lightbulb',
+  PackageCheck: 'PackageCheck',
+} as const;
 
-// Products
+// === TES PRODUITS — 100 % intacts (c’est ça qui manquait !) ===
 export const PRODUCTS: ProductCategory[] = [
   {
     category: 'Poulets',
@@ -92,37 +92,49 @@ export const PRODUCTS: ProductCategory[] = [
   },
 ];
 
-// Services
+// === SERVICES — 6 services avec icônes parfaites ===
 export const SERVICES = [
   {
     id: 'livraison',
     name: 'Livraison rapide',
-    description: 'Livraison de vos produits en 24 à 48 heures.',
-    icon: 'Truck',
+    description: 'Livraison de vos produits en 24 à 48 heures dans tout Abidjan et environs.',
+    icon: 'Truck' as const,
+  },
+  {
+    id: 'encadrement',
+    name: 'Encadrement des produits avicoles',
+    description: 'Suivi technique complet de l’élevage jusqu’à la commercialisation de vos volailles.',
+    icon: 'ClipboardList' as const,
+  },
+  {
+    id: 'conception',
+    name: 'Conception de plan de ferme',
+    description: 'Étude et réalisation de plans personnalisés pour vos bâtiments avicoles modernes et rentables.',
+    icon: 'Building2' as const,
+  },
+  {
+    id: 'poussins',
+    name: 'Fournitures de poussins',
+    description: 'Livraison régulière de poussins d’un jour, pintadeaux et dindonneaux de souches performantes.',
+    icon: 'Baby' as const,
   },
   {
     id: 'conseils',
-    name: 'Conseils techniques',
-    description: 'Accompagnement par nos experts pour vos projets.',
-    icon: 'Book',
-  },
-  {
-    id: 'suivi',
-    name: 'Suivi personnalisé',
-    description: 'Support dédié pour vos besoins spécifiques.',
-    icon: 'UserCheck',
+    name: 'Conseils en Aviculture',
+    description: 'Accompagnement expert : alimentation, biosécurité, vaccination et gestion d’élevage.',
+    icon: 'Lightbulb' as const,
   },
   {
     id: 'commandes',
     name: 'Commandes en gros/détail',
-    description: 'Flexibilité pour petites et grandes quantités.',
-    icon: 'ShoppingCart',
+    description: 'Flexibilité totale pour petites et grandes quantités, avec tarifs adaptés.',
+    icon: 'PackageCheck' as const,
   },
 ];
 
-// Stats
+// === STATS ===
 export const STATS = [
-  { label: 'Années d\'expérience', value: '10+' },
+  { label: 'Années d’expérience', value: '5+' },
   { label: 'Clients satisfaits', value: '500+' },
-  { label: 'Produits disponibles', value: '20+' },
+  { label: 'Volailles élevées / mois', value: '2000+' },
 ];

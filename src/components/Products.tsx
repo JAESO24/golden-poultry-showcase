@@ -1,6 +1,7 @@
 // components/Products.tsx
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { motion } from 'framer-motion';
 
 // Tes 4 images locales — rien ne change
 import pouletsCover from '@/assets/products/Poulets.jpg';
@@ -28,8 +29,6 @@ const PRODUCTS_DATA = [
       { name: 'Poulet Hybride', price: 'À partir de 3500 F', available: true },
     ],
   },
-
-  // ==================== PINTADES & PONDEUSES ====================
   {
     category: 'Pintades',
     items: [
@@ -39,8 +38,6 @@ const PRODUCTS_DATA = [
       { name: 'Pondeuses XL', weight: '1,2 kg - 1,3 kg', price: '6000 F', available: true },
     ],
   },
-
-  // ==================== DINDES ====================
   {
     category: 'Dindes',
     items: [
@@ -48,8 +45,6 @@ const PRODUCTS_DATA = [
       { name: 'Dindons', price: 'À partir de 35000 F', available: true },
     ],
   },
-
-  // ==================== AUTRES VOLAILLES (morceaux + coquelets) ====================
   {
     category: 'Autres volailles',
     items: [
@@ -64,60 +59,105 @@ const PRODUCTS_DATA = [
   },
 ];
 
+// Animation des cartes (apparition progressive + hover doux)
+const cardVariants = {
+  hidden: { opacity: 0, y: 60 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: i * 0.15,
+      duration: 0.7,
+      ease: "easeOut",
+    },
+  }),
+};
+
 export default function Products() {
   return (
     <section id="products" className="py-16 lg:py-24 bg-orange-50">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="text-center mb-12">
+        {/* Titre avec animation d'apparition */}
+        <motion.div
+          initial={{ opacity: 0, y: -30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-12"
+        >
           <h2 className="text-5xl md:text-6xl font-bold text-orange-600">
             Nos Produits
           </h2>
           <p className="text-xl text-gray-700 mt-4">
             Qualité premium • Livraison rapide Abidjan & environs
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
-          {PRODUCTS_DATA.map((cat) => (
-            <Card
+        {/* Grille avec animation stagger des cartes */}
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={{
+            visible: { transition: { staggerChildren: 0.15 } },
+          }}
+        >
+          {PRODUCTS_DATA.map((cat, index) => (
+            <motion.div
               key={cat.category}
-              className="overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border-orange-200 bg-white"
+              custom={index}
+              variants={cardVariants}
             >
-              <div className="relative h-64">
-                <img
-                  src={COVER_IMAGES[cat.category]}
-                  alt={cat.category}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                <CardTitle className="absolute bottom-6 left-6 text-3xl lg:text-4xl font-bold text-white drop-shadow-2xl">
-                  {cat.category}
-                </CardTitle>
-              </div>
+              <Card className="overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border-orange-200 bg-white h-full flex flex-col">
+                {/* Image de couverture avec zoom subtil au hover */}
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.6 }}
+                  className="relative h-64 overflow-hidden"
+                >
+                  <img
+                    src={COVER_IMAGES[cat.category]}
+                    alt={cat.category}
+                    className="w-full h-full object-cover transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                  <CardTitle className="absolute bottom-6 left-6 text-3xl lg:text-4xl font-bold text-white drop-shadow-2xl">
+                    {cat.category}
+                  </CardTitle>
+                </motion.div>
 
-              <CardHeader className="pt-6 space-y-6">
-                {cat.items.map((item, idx) => (
-                  <div key={idx} className="flex justify-between items-start">
-                    <div>
-                      <h3 className="font-bold text-orange-700 text-lg leading-tight">
-                        {item.name}
-                      </h3>
-                      {item.weight && (
-                        <p className="text-sm text-gray-600">{item.weight}</p>
-                      )}
-                      <span className="text-2xl font-black text-red-600 mt-1 block">
-                        {item.price}
-                      </span>
-                    </div>
-                    <Badge className="bg-green-600">
-                      En stock
-                    </Badge>
-                  </div>
-                ))}
-              </CardHeader>
-            </Card>
+                <CardHeader className="pt-6 space-y-6 flex-1">
+                  {cat.items.map((item, idx) => (
+                    <motion.div
+                      key={idx}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.08, duration: 0.5 }}
+                      viewport={{ once: true }}
+                      className="flex justify-between items-start group"
+                    >
+                      <div>
+                        <h3 className="font-bold text-orange-700 text-lg leading-tight group-hover:text-orange-800 transition-colors">
+                          {item.name}
+                        </h3>
+                        {item.weight && (
+                          <p className="text-sm text-gray-600">{item.weight}</p>
+                        )}
+                        <span className="text-2xl font-black text-red-600 mt-1 block">
+                          {item.price}
+                        </span>
+                      </div>
+                      <Badge className="bg-green-600 text-white font-medium shadow-md">
+                        En stock
+                      </Badge>
+                    </motion.div>
+                  ))}
+                </CardHeader>
+              </Card>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

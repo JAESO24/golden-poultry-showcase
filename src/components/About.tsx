@@ -110,7 +110,7 @@ export default function About() {
                 </span>
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Fondée à Abidjan par <a href="https://facebook.com/armelomar" target="_blank" rel="noopener noreferrer"><strong>Armel Omar Mah Zalet</strong></a>,{' '}
+                Fondée à Abidjan par <a href="https://web.facebook.com/armelomar.mahzalet" target="_blank" rel="noopener noreferrer"><strong>Armel Omar Mah Zalet</strong></a>,{' '}
                 <strong>Volailles d'Or</strong> est une entreprise ivoirienne pionnière
                 dans la production et la distribution de volailles fraîches et bio.
                 Fidèle à sa devise <em>"Vous servir de la volaille comme de l'or"</em>,
@@ -134,7 +134,7 @@ export default function About() {
               />
               <div>
                 <h3 className="text-xl font-semibold mb-2 text-primary">
-                  <a href="https://facebook.com/armelomar" target="_blank" rel="noopener noreferrer">Armel Omar Mah Zalet</a> — Directeur Général
+                  <a href="https://web.facebook.com/armelomar.mahzalet" target="_blank" rel="noopener noreferrer">Armel Omar Mah Zalet</a> — Directeur Général
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   Visionnaire et formateur reconnu, il s’investit dans le développement
@@ -152,7 +152,7 @@ export default function About() {
               <p className="text-muted-foreground text-sm leading-relaxed">
                 Créée en <strong>2019</strong> à Abidjan, <strong>Volailles d'Or</strong> œuvre depuis plus de <strong>5 ans</strong>
                 pour transformer l’aviculture ivoirienne. Née de la passion d’un jeune entrepreneur,
-                <a href="https://facebook.com/armelomar" target="_blank" rel="noopener noreferrer"><strong>Armel Omar Mah Zalet</strong></a>,
+                <a href="https://web.facebook.com/armelomar.mahzalet" target="_blank" rel="noopener noreferrer"><strong>Armel Omar Mah Zalet</strong></a>,
                 pour l’agriculture moderne et durable, l’entreprise s’est donnée pour mission
                 de révolutionner le secteur avicole en alliant <em>innovation, qualité</em> et <em>respect de l’environnement</em>.
               </p>

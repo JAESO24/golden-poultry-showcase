@@ -7,7 +7,7 @@ export const CONTACT_INFO = {
   whatsapp: '2250574099999',
   email: 'volailledor@gmail.com',
   address: 'Abidjan, Côte d\'Ivoire',
-  hours: { weekdays: 'Lundi - Vendredi : 8h - 17h' },
+  hours: { weekdays: 'Lundi - Dimanche : 8h - 17h' },
   location: { lat: 5.359952, lng: -4.008256 },
 };
 
@@ -77,7 +77,7 @@ export const PRODUCTS: ProductCategory[] = [
     ],
   },
   {
-    category: 'Autres volailles',
+    category: 'Autres produits',
     icon: 'Egg',
     description: 'Une sélection variée d\'autres volailles de saison.',
     items: [
@@ -95,15 +95,9 @@ export const PRODUCTS: ProductCategory[] = [
 // === SERVICES — 6 services avec icônes parfaites ===
 export const SERVICES = [
   {
-    id: 'livraison',
-    name: 'Livraison rapide',
-    description: 'Livraison de vos produits en 24 à 48 heures dans tout Abidjan et environs.',
-    icon: 'Truck' as const,
-  },
-  {
     id: 'encadrement',
     name: 'Encadrement des produits avicoles',
-    description: 'Suivi technique complet de l’élevage jusqu’à la commercialisation de vos volailles.',
+    description: 'Suivi technique complet de l’élevage de la conception à la réalisation.',
     icon: 'ClipboardList' as const,
   },
   {
@@ -121,7 +115,7 @@ export const SERVICES = [
   {
     id: 'conseils',
     name: 'Conseils en Aviculture',
-    description: 'Accompagnement expert : alimentation, biosécurité, vaccination et gestion d’élevage.',
+    description: 'Accompagnement expert : Alimentation, Biosécurité, Vaccination et Gestion d’élevage.',
     icon: 'Lightbulb' as const,
   },
   {

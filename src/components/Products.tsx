@@ -3,17 +3,17 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
 
-// Tes 4 images locales — rien ne change
+// Images de couverture
 import pouletsCover from '@/assets/products/Poulets.jpg';
 import pintadesCover from '@/assets/products/Pintades.png';
 import dindesCover from '@/assets/products/dindes.jpg';
 import autresCover from '@/assets/products/autres-volailles.jpg';
 
-const COVER_IMAGES = {
+const COVER_IMAGES: Record<string, string> = {
   Poulets: pouletsCover,
   Pintades: pintadesCover,
   Dindes: dindesCover,
-  'Autres volailles': autresCover,
+  'Autres Produits': autresCover,
 };
 
 const PRODUCTS_DATA = [
@@ -21,12 +21,16 @@ const PRODUCTS_DATA = [
   {
     category: 'Poulets',
     items: [
+      { name: 'Coquelets', price: 'À partir de 5000 F', available: true },
+      { name: 'Oeufs', price: '?', available: true },
       { name: 'Poulet Tassaba', weight: '2,5 kg et plus', price: '6000 F', available: true },
       { name: 'Poulet Apoutchou', weight: '1,3 kg - 1,5 kg', price: '3500 F', available: true },
       { name: 'Poulet Standard', weight: '1 kg - 1,1 kg', price: '2300 F', available: true },
       { name: 'Poulet Pro max', weight: '1,2 kg - 1,3 kg', price: '2700 F', available: true },
       { name: 'Poulets Africains', price: 'À partir de 5000 F', available: true },
       { name: 'Poulet Hybride', price: 'À partir de 3500 F', available: true },
+      { name: 'Pondeuses Standard', weight: '1 kg - 1,2 kg', price: '4500 F', available: true },
+      { name: 'Pondeuses XL', weight: '1,2 kg - 1,3 kg', price: '6000 F', available: true },
     ],
   },
   {
@@ -34,24 +38,22 @@ const PRODUCTS_DATA = [
     items: [
       { name: 'Pintades Africaines', price: '7000 F', available: true },
       { name: 'Pintades de chair', price: '6000 F', available: true },
-      { name: 'Pondeuses Standard', weight: '1 kg - 1,2 kg', price: '4500 F', available: true },
-      { name: 'Pondeuses XL', weight: '1,2 kg - 1,3 kg', price: '6000 F', available: true },
     ],
   },
   {
     category: 'Dindes',
     items: [
       { name: 'Dindes', price: 'À partir de 25000 F', available: true },
-      { name: 'Dindons', price: 'À partir de 35000 F', available: true },
+      { name: 'Dindons Africains', price: 'À partir de 35000 F', available: true },
     ],
   },
   {
-    category: 'Autres volailles',
+    category: 'Autres Produits',
     items: [
-      { name: 'Coquelets', price: 'À partir de 5000 F', available: true },
       { name: 'Pattes de poulets', price: '1000 F/kg', available: true },
       { name: 'Ailes de poulets', price: '2500 F/kg', available: true },
       { name: 'Cuisses de poulets', price: '2800 F/kg', available: true },
+      { name: 'Carcasses', price: '?', available: true },
       { name: 'Gésiers', price: '3000 F/kg', available: true },
       { name: 'Cou de poulets', price: '1000 F/kg', available: true },
       { name: 'Blancs de poulets', price: '4500 F/kg', available: true },
@@ -59,96 +61,93 @@ const PRODUCTS_DATA = [
   },
 ];
 
-// Animation des cartes (apparition progressive + hover doux)
-const cardVariants = {
-  hidden: { opacity: 0, y: 60 },
-  visible: (i: number) => ({
+// Animations
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
     opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.15,
-      duration: 0.7,
-      ease: "easeOut",
-    },
-  }),
+    transition: { staggerChildren: 0.18, delayChildren: 0.25 },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 80 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' } },
 };
 
 export default function Products() {
   return (
-    <section id="products" className="py-16 lg:py-24 bg-orange-50">
+    <section id="products" className="py-16 lg:py-24 bg-background">
       <div className="container mx-auto px-4 lg:px-8">
-        {/* Titre avec animation d'apparition */}
+
+        {/* Titre */}
         <motion.div
           initial={{ opacity: 0, y: -30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-12"
+          className="text-center mb-16"
         >
-          <h2 className="text-5xl md:text-6xl font-bold text-orange-600">
-            Nos Produits
+          <h2 className="text-5xl md:text-6xl font-bold text-orange-600 dark:text-orange-400">
+            Nos Produits (100 % locale)
           </h2>
-          <p className="text-xl text-gray-700 mt-4">
-            Qualité premium • Livraison rapide Abidjan & environs
+          <p className="text-xl text-muted-foreground mt-4 max-w-3xl mx-auto">
+            Qualité premium • Élevage local • Livraison rapide Abidjan & environs
           </p>
         </motion.div>
 
-        {/* Grille avec animation stagger des cartes */}
+        {/* Grille des cartes */}
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8"
+          variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          variants={{
-            visible: { transition: { staggerChildren: 0.15 } },
-          }}
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8"
         >
-          {PRODUCTS_DATA.map((cat, index) => (
-            <motion.div
-              key={cat.category}
-              custom={index}
-              variants={cardVariants}
-            >
-              <Card className="overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border-orange-200 bg-white h-full flex flex-col">
-                {/* Image de couverture avec zoom subtil au hover */}
+          {PRODUCTS_DATA.map((cat) => (
+            <motion.div key={cat.category} variants={cardVariants}>
+              <Card className="overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border-border bg-card h-full flex flex-col rounded-2xl">
+
+                {/* Image de couverture */}
                 <motion.div
-                  whileHover={{ scale: 1.05 }}
+                  whileHover={{ scale: 1.06 }}
                   transition={{ duration: 0.6 }}
                   className="relative h-64 overflow-hidden"
                 >
                   <img
                     src={COVER_IMAGES[cat.category]}
                     alt={cat.category}
-                    className="w-full h-full object-cover transition-transform duration-700"
+                    className="w-full h-full object-cover brightness-95 dark:brightness-75 transition-all duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                   <CardTitle className="absolute bottom-6 left-6 text-3xl lg:text-4xl font-bold text-white drop-shadow-2xl">
                     {cat.category}
                   </CardTitle>
                 </motion.div>
 
-                <CardHeader className="pt-6 space-y-6 flex-1">
+                {/* Liste des produits */}
+                <CardHeader className="pt-6 pb-8 space-y-5 flex-1 text-foreground">
                   {cat.items.map((item, idx) => (
                     <motion.div
                       key={idx}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 0, x: -30 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.08, duration: 0.5 }}
+                      transition={{ delay: idx * 0.07, duration: 0.5 }}
                       viewport={{ once: true }}
                       className="flex justify-between items-start group"
                     >
-                      <div>
-                        <h3 className="font-bold text-orange-700 text-lg leading-tight group-hover:text-orange-800 transition-colors">
+                      <div className="flex-1">
+                        <h3 className="font-bold text-orange-700 dark:text-orange-400 text-lg leading-tight group-hover:text-orange-800 dark:group-hover:text-orange-300 transition-colors">
                           {item.name}
                         </h3>
                         {item.weight && (
-                          <p className="text-sm text-gray-600">{item.weight}</p>
+                          <p className="text-sm text-muted-foreground mt-1">{item.weight}</p>
                         )}
-                        <span className="text-2xl font-black text-red-600 mt-1 block">
+                        <span className="text-2xl font-black text-red-600 dark:text-red-400 mt-2 block">
                           {item.price}
                         </span>
                       </div>
-                      <Badge className="bg-green-600 text-white font-medium shadow-md">
+                      <Badge className="bg-green-600 dark:bg-green-500 text-white font-semibold shadow-md px-3 py-1">
                         En stock
                       </Badge>
                     </motion.div>

@@ -22,7 +22,7 @@ const PRODUCTS_DATA = [
     category: 'Poulets',
     items: [
       { name: 'Coquelets', price: 'À partir de 5000 F', available: true },
-      { name: 'Oeufs', price: '?', available: true },
+      { name: 'Oeufs', price: '2500 F', available: true },
       { name: 'Poulet Tassaba', weight: '2,5 kg et plus', price: '6000 F', available: true },
       { name: 'Poulet Apoutchou', weight: '1,3 kg - 1,5 kg', price: '3500 F', available: true },
       { name: 'Poulet Standard', weight: '1 kg - 1,1 kg', price: '2300 F', available: true },

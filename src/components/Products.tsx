@@ -1,9 +1,9 @@
 // components/Products.tsx
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 
-// Images de couverture
+// Images
 import pouletsCover from '@/assets/products/Poulets.jpg';
 import pintadesCover from '@/assets/products/Pintades.png';
 import dindesCover from '@/assets/products/dindes.jpg';
@@ -17,7 +17,6 @@ const COVER_IMAGES: Record<string, string> = {
 };
 
 const PRODUCTS_DATA = [
-  // ==================== POULETS ====================
   {
     category: 'Poulets',
     items: [
@@ -53,7 +52,7 @@ const PRODUCTS_DATA = [
       { name: 'Pattes de poulets', price: '1000 F/kg', available: true },
       { name: 'Ailes de poulets', price: '2500 F/kg', available: true },
       { name: 'Cuisses de poulets', price: '2800 F/kg', available: true },
-      { name: 'Carcasses', price: '?', available: true },
+      { name: 'Carcasses', price: '3000 F/kg', available: true },
       { name: 'Gésiers', price: '3000 F/kg', available: true },
       { name: 'Cou de poulets', price: '1000 F/kg', available: true },
       { name: 'Blancs de poulets', price: '4500 F/kg', available: true },
@@ -61,18 +60,41 @@ const PRODUCTS_DATA = [
   },
 ];
 
-// Animations
-const containerVariants = {
+// === Animations ultra-optimisées (100% GPU) ===
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.18, delayChildren: 0.25 },
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.15,
+    },
   },
 };
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 80 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' } },
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 70 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.2, 0, 0.2, 1], // easeOutQuad – ultra fluide
+    },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, x: -30 },
+  visible: (i: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: {
+      delay: i * 0.07,
+      duration: 0.5,
+      ease: "easeOut",
+    },
+  }),
 };
 
 export default function Products() {
@@ -84,8 +106,8 @@ export default function Products() {
         <motion.div
           initial={{ opacity: 0, y: -30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
           className="text-center mb-16"
         >
           <h2 className="text-5xl md:text-6xl font-bold text-orange-600 dark:text-orange-400">
@@ -101,38 +123,47 @@ export default function Products() {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2, margin: "-120px" }}
           className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8"
         >
           {PRODUCTS_DATA.map((cat) => (
-            <motion.div key={cat.category} variants={cardVariants}>
-              <Card className="overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border-border bg-card h-full flex flex-col rounded-2xl">
+            <motion.div
+              key={cat.category}
+              variants={cardVariants}
+              layout
+              className="will-change-transform"
+              style={{ transform: "translateZ(0)" }} // Force GPU layer
+            >
+              <Card className="overflow-hidden shadow-xl hover:shadow-2xl transition-shadow duration-500 border-border bg-card h-full flex flex-col rounded-2xl">
 
                 {/* Image de couverture */}
                 <motion.div
                   whileHover={{ scale: 1.06 }}
-                  transition={{ duration: 0.6 }}
+                  transition={{ duration: 0.7, ease: "easeOut" }}
                   className="relative h-64 overflow-hidden"
                 >
                   <img
                     src={COVER_IMAGES[cat.category]}
                     alt={cat.category}
-                    className="w-full h-full object-cover brightness-95 dark:brightness-75 transition-all duration-500"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover brightness-95 dark:brightness-75 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
                   <CardTitle className="absolute bottom-6 left-6 text-3xl lg:text-4xl font-bold text-white drop-shadow-2xl">
                     {cat.category}
                   </CardTitle>
                 </motion.div>
 
                 {/* Liste des produits */}
-                <CardHeader className="pt-6 pb-8 space-y-5 flex-1 text-foreground">
+                <CardHeader className="pt-6 pb-8 space-y-5 flex-1">
                   {cat.items.map((item, idx) => (
                     <motion.div
                       key={idx}
-                      initial={{ opacity: 0, x: -30 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.07, duration: 0.5 }}
+                      custom={idx}
+                      variants={itemVariants}
+                      initial="hidden"
+                      whileInView="visible"
                       viewport={{ once: true }}
                       className="flex justify-between items-start group"
                     >

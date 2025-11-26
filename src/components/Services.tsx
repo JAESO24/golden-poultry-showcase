@@ -1,5 +1,4 @@
 // components/Services.tsx
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Truck,
   ClipboardList,
@@ -9,166 +8,130 @@ import {
   PackageCheck,
   ArrowRight,
 } from 'lucide-react';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { SERVICES } from '@/lib/constants';
-import { motion, Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
+
+const iconMap = {
+  Truck,
+  ClipboardList,
+  Building2,
+  Baby,
+  Lightbulb,
+  PackageCheck,
+} as const;
 
 export default function Services() {
-  // Mapping des icônes (type-safe)
-  const iconMap = {
-    Truck,
-    ClipboardList,
-    Building2,
-    Baby,
-    Lightbulb,
-    PackageCheck,
-  } as const;
-
-  // === Animations optimisées (GPU only + type-safe) ===
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.7,
-        ease: [0.2, 0, 0.2, 1], // easeOutQuad – ultra fluide sur mobile
-      },
-    },
+  const handleServiceClick = () => {
+    sessionStorage.setItem('cameFromService', 'true');
+    document
+      .getElementById('contact')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
     <section
       id="services"
-      className="py-20 lg:py-28 bg-gradient-to-b from-background to-orange-50/30 dark:to-orange-950/30 overflow-hidden"
+      className="py-20 lg:py-32 bg-gradient-to-b from-background to-orange-50/50 dark:to-orange-950/40 overflow-hidden"
     >
       <div className="container mx-auto px-4 lg:px-8">
-
         {/* Titre */}
         <motion.div
-          initial={{ opacity: 0, y: -30 }}
+          initial={{ opacity: 0, y: -50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center mb-16"
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, ease: 'easeOut' }}
+          className="text-center mb-16 lg:mb-24"
         >
-          <h2 className="text-5xl md:text-6xl font-bold mb-5">
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-black mb-6">
             Nos{' '}
-            <span className="bg-gradient-to-r from-orange-600 to-red-600 dark:from-orange-500 dark:to-red-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-orange-600 via-orange-500 to-red-600 bg-clip-text text-transparent">
               Services
             </span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Un accompagnement complet de A à Z pour votre élevage avicole moderne
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto">
+            Cliquez sur le service qui vous intéresse → on vous rappelle sous 1h
           </p>
         </motion.div>
 
-        {/* Grille des services – ultra optimisée */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15, margin: "-100px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8 max-w-7xl mx-auto"
-        >
+        {/* Grille des cartes */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {SERVICES.map((service, index) => {
             const Icon = iconMap[service.icon];
-            const isFeatured = index < 3;
+            const isPopular = index < 3;
 
             return (
               <motion.div
                 key={service.id}
-                variants={itemVariants}
-                whileHover={{ y: -10, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                layout
-                className="group relative will-change-transform"
-                style={{ transform: "translateZ(0)" }} // Force GPU layer
+                initial={{ opacity: 0, y: 80 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: index * 0.12 }}
+                whileHover={{ y: -20, scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={handleServiceClick}
+                className="group relative cursor-pointer"
               >
                 <Card
                   className={`
-                    h-full overflow-hidden transition-all duration-500
-                    bg-card text-card-foreground shadow-lg hover:shadow-2xl
-                    border-2 backdrop-blur-sm
-                    ${isFeatured
-                      ? 'border-orange-300/60 dark:border-orange-700/60 hover:border-orange-500'
-                      : 'border-border hover:border-orange-200 dark:hover:border-orange-800'
+                    relative h-full overflow-hidden rounded-3xl border-2
+                    bg-card/90 backdrop-blur-lg shadow-xl transition-all duration-500
+                    ${isPopular
+                      ? 'border-orange-400/70 dark:border-orange-600/70'
+                      : 'border-border'
                     }
-                    group-hover:-translate-y-3
+                    group-hover:border-orange-500 dark:group-hover:border-orange-400
+                    group-hover:shadow-2xl group-hover:shadow-orange-500/20
                   `}
                 >
-                  {/* Badge "Populaire" animé */}
-                  {isFeatured && (
-                    <motion.div
-                      initial={{ scale: 0, rotate: -12 }}
-                      whileInView={{ scale: 1, rotate: 0 }}
-                      transition={{ delay: 0.4, type: "spring", stiffness: 200 }}
-                      className="absolute -top-3 -right-3 z-10"
-                    >
-                      <span className="bg-gradient-to-r from-orange-500 to-red-600 dark:from-orange-600 dark:to-red-700 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-2xl border border-white/20">
+                  {/* Badge Populaire */}
+                  {isPopular && (
+                    <div className="absolute -top-4 -right-4 z-20">
+                      <span className="bg-gradient-to-r from-orange-500 to-red-600 text-white text-xs font-bold uppercase px-5 py-2 rounded-full shadow-2xl border border-white/30">
                         Populaire
                       </span>
-                    </motion.div>
+                    </div>
                   )}
 
-                  <CardHeader className="text-center pt-10 pb-8 px-6">
-                    {/* Icône avec effet pulse sur featured */}
+                  <div className="p-8 lg:p-10 text-center">
                     <motion.div
-                      animate={isFeatured ? { scale: [1, 1.08, 1] } : {}}
-                      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                      animate={isPopular ? { scale: [1, 1.2, 1] } : {}}
+                      transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
                       className={`
-                        w-20 h-20 rounded-2xl mx-auto mb-6 flex items-center justify-center
-                        shadow-xl transition-all duration-500
-                        ${isFeatured
-                          ? 'bg-gradient-to-br from-orange-500 to-red-600 dark:from-orange-600 dark:to-red-700'
-                          : 'bg-muted/80 dark:bg-muted/50 group-hover:bg-orange-100 dark:group-hover:bg-orange-900/40'
+                        w-24 h-24 mx-auto mb-8 rounded-3xl flex items-center justify-center shadow-2xl
+                        ${isPopular
+                          ? 'bg-gradient-to-br from-orange-500 to-red-600'
+                          : 'bg-muted/80 group-hover:bg-orange-100 dark:group-hover:bg-orange-900/40'
                         }
                       `}
                     >
                       <Icon
-                        className={`w-10 h-10 transition-all duration-500
-                          ${isFeatured
-                            ? 'text-white drop-shadow-lg'
-                            : 'text-orange-600 dark:text-orange-400 group-hover:text-orange-700 dark:group-hover:text-orange-300'
+                        className={`w-12 h-12 ${isPopular
+                          ? 'text-white drop-shadow-2xl'
+                          : 'text-orange-600 dark:text-orange-400 group-hover:text-orange-700'
                           }`}
                       />
                     </motion.div>
 
-                    <CardTitle className="text-xl md:text-2xl font-bold text-foreground mb-4">
+                    <CardTitle className="text-2xl lg:text-3xl font-bold mb-5">
                       {service.name}
                     </CardTitle>
 
-                    <CardDescription className="text-base leading-relaxed text-muted-foreground">
+                    <CardDescription className="text-base lg:text-lg leading-relaxed text-muted-foreground mb-8">
                       {service.description}
                     </CardDescription>
 
-                    {/* Flèche animée au hover */}
-                    <motion.div
-                      initial={{ opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.5 }}
-                      className="mt-8"
-                    >
-                      <ArrowRight className="w-7 h-7 mx-auto text-orange-600 dark:text-orange-400 opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-2" />
+                    <motion.div className="flex justify-center">
+                      <ArrowRight className="w-10 h-10 text-orange-600 dark:text-orange-400 opacity-0 group-hover:opacity-100 translate-x-0 group-hover:translate-x-6 transition-all duration-700" />
                     </motion.div>
-                  </CardHeader>
+                  </div>
                 </Card>
               </motion.div>
             );
           })}
-        </motion.div>
+        </div>
 
-        {/* Call to action */}
+        {/* CTA final */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -176,13 +139,18 @@ export default function Services() {
           transition={{ delay: 0.6 }}
           className="text-center mt-20"
         >
-          <p className="text-lg text-muted-foreground">
-            Besoin d’un service sur mesure ?{' '}
+          <p className="text-lg md:text-xl text-muted-foreground">
+            Besoin d’un devis personnalisé ?{' '}
             <a
               href="#contact"
-              className="font-bold text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-300 underline underline-offset-4 decoration-2 transition-all duration-300 hover:decoration-orange-500"
+              onClick={(e) => {
+                e.preventDefault();
+                sessionStorage.setItem('cameFromService', 'true');
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="font-bold text-orange-600 dark:text-orange-400 hover:text-orange-700 underline underline-offset-8 decoration-2 hover:decoration-4 transition-all"
             >
-              Contactez-nous dès maintenant
+              Contactez-nous maintenant → rappel sous 1h garanti
             </a>
           </p>
         </motion.div>

@@ -7,6 +7,7 @@ const navigation = {
     { name: 'Accueil', href: '#hero' },
     { name: 'À propos', href: '#about' },
     { name: 'Partenaires', href: '#partners' },
+    { name: 'Galerie', href: '#galerie' },      // ← Ajout ici
     { name: 'Contact', href: '#contact' }
   ],
   products: [

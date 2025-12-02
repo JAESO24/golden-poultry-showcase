@@ -4,11 +4,13 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
 import logo from '@/assets/logo.png';
 
+// src/components/Header.tsx (modifié)
 const navigation = [
   { name: 'Accueil', href: '#hero' },
   { name: 'À propos', href: '#about' },
   { name: 'Produits & Services', href: '#products' },
   { name: 'Partenaires', href: '#partners' },
+  { name: 'Galerie', href: '#galerie' },        // ← Nouvelle entrée
   { name: 'Contact', href: '#contact' }
 ];
 

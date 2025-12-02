@@ -60,7 +60,7 @@ export default function Galerie() {
             </span>
           </h2>
           <p className="text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto">
-            Une journée mémorable de partenariat et de partage avec nos partenaires américains
+            Une journée mémorable de partenariat et de partage avec nos partenaires américains à l'occasion de Thanksgiving
           </p>
           <div className="flex justify-center gap-8 mt-6 text-sm text-muted-foreground">
             <span className="flex items-center gap-2"><Calendar className="w-5 h-5" /> 15 novembre 2025</span>

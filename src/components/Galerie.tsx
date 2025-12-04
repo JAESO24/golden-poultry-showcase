@@ -4,25 +4,25 @@ import { MapPin, Calendar, Users, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
-// Import des 14 photos (comme tes partenaires)
-import photo1 from '@/assets/galerie/1.jpg';
-import photo2 from '@/assets/galerie/2.jpg';
-import photo3 from '@/assets/galerie/3.jpg';
-import photo4 from '@/assets/galerie/4.jpg';
-import photo5 from '@/assets/galerie/5.jpg';
-import photo6 from '@/assets/galerie/6.jpg';
-import photo7 from '@/assets/galerie/7.jpg';
-import photo8 from '@/assets/galerie/8.jpg';
-import photo9 from '@/assets/galerie/9.jpg';
-import photo10 from '@/assets/galerie/10.jpg';
-import photo11 from '@/assets/galerie/11.jpg';
-import photo12 from '@/assets/galerie/12.jpg';
-import photo13 from '@/assets/galerie/13.jpg';
-import photo14 from '@/assets/galerie/14.jpg';
+// Import des 14 photos
+import photo1 from "../assets/galerie/1.jpg";
+import photo2 from "../assets/galerie/2.jpg";
+import photo3 from "../assets/galerie/3.jpg";
+import photo4 from "../assets/galerie/4.jpg";
+import photo5 from "../assets/galerie/5.jpg";
+import photo6 from "../assets/galerie/6.jpg";
+import photo7 from "../assets/galerie/7.jpg";
+import photo8 from "../assets/galerie/8.jpg";
+import photo9 from "../assets/galerie/9.jpg";
+import photo10 from "../assets/galerie/10.jpg";
+import photo11 from "../assets/galerie/11.jpg";
+import photo12 from "../assets/galerie/12.jpg";
+import photo13 from "../assets/galerie/13.jpg";
+import photo14 from "../assets/galerie/14.jpg";
 
 const photos = [
-  photo1, photo2, photo3, photo4, photo5, photo6, photo7, photo8,
-  photo9, photo10, photo11, photo12, photo13, photo14,
+  photo1, photo2, photo3, photo4, photo5, photo6, photo7,
+  photo8, photo9, photo10, photo11, photo12, photo13, photo14,
 ];
 
 export default function Galerie() {
@@ -30,7 +30,6 @@ export default function Galerie() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
 
-  // Carrousel automatique
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % photos.length);
@@ -55,9 +54,7 @@ export default function Galerie() {
           </Badge>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
             Visite officielle à l'
-            <span className="bg-gradient-to-r from-primary to-orange-600 bg-clip-text text-transparent">
-              {' '}Ambassade des États-Unis
-            </span>
+            <span className="bg-gradient-to-r from-primary to-orange-600 bg-clip-text text-transparent"> Ambassade des États-Unis</span>
           </h2>
           <p className="text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto">
             Une journée mémorable de partenariat et de partage avec nos partenaires américains à l'occasion de Thanksgiving
@@ -70,21 +67,16 @@ export default function Galerie() {
 
         {/* Carrousel principal */}
         <div className="relative mb-16 rounded-3xl overflow-hidden shadow-2xl max-w-5xl mx-auto">
-          <div className="aspect-[16/9] bg-black">
+          <div className="aspect-[16/9] bg-black relative">
             {photos.map((src, i) => (
-              <div
+              <img
                 key={i}
-                className={`absolute inset-0 transition-opacity duration-1000 ${
-                  i === currentIndex ? 'opacity-100' : 'opacity-0'
-                }`}
-              >
-                <img
-                  src={src}
-                  alt={`Photo ${i + 1} - Visite Ambassade USA`}
-                  className="w-full h-full object-cover cursor-pointer"
-                  onClick={() => openLightbox(src)}
-                />
-              </div>
+                src={src}
+                alt=""
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${i === currentIndex ? 'opacity-100' : 'opacity-0'
+                  }`}
+                onClick={() => openLightbox(src)}
+              />
             ))}
           </div>
 
@@ -94,27 +86,39 @@ export default function Galerie() {
               <button
                 key={i}
                 onClick={() => setCurrentIndex(i)}
-                className={`transition-all ${i === currentIndex ? 'w-12 h-2 bg-white' : 'w-2 h-2 bg-white/60'} rounded-full`}
+                className={`transition-all rounded-full ${i === currentIndex ? 'w-10 h-2 bg-white' : 'w-2 h-2 bg-white/60'
+                  }`}
               />
             ))}
           </div>
         </div>
 
-        {/* Grille des miniatures */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4 max-w-7xl mx-auto">
+        {/* Grille des miniatures — version 100% RESPONSIVE */}
+        <div className="
+          grid 
+          grid-cols-2 
+          sm:grid-cols-3 
+          md:grid-cols-4 
+          lg:grid-cols-5 
+          xl:grid-cols-7 
+          gap-3 
+          sm:gap-4 
+          max-w-7xl 
+          mx-auto
+        ">
           {photos.map((src, i) => (
             <button
               key={i}
               onClick={() => openLightbox(src)}
-              className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 aspect-square"
+              className="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 aspect-square"
             >
               <img
                 src={src}
-                alt={`Miniature ${i + 1}`}
+                alt=""
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <span className="text-white font-bold text-lg">Voir</span>
+                <span className="text-white font-semibold text-lg">Voir</span>
               </div>
             </button>
           ))}
@@ -132,14 +136,16 @@ export default function Galerie() {
             >
               <X className="w-12 h-12" />
             </button>
+
             <img
               src={selectedPhoto}
-              alt="Photo agrandie"
+              alt=""
               className="max-w-full max-h-full object-contain rounded-lg"
               onClick={(e) => e.stopPropagation()}
             />
           </div>
         )}
+
       </div>
     </section>
   );

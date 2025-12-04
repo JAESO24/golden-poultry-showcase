@@ -3,11 +3,11 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { motion, Variants } from 'framer-motion';
 
-// Images
-import pouletsCover from '@/assets/products/Poulets.jpg';
-import pintadesCover from '@/assets/products/Pintades.png';
-import dindesCover from '@/assets/products/dindes.jpg';
-import autresCover from '@/assets/products/autres-volailles.jpg';
+// ⚠️ IMPORTS D'IMAGES EN RELATIF (CORRECTION MAJEURE)
+import pouletsCover from '../assets/products/Poulets.jpg';
+import pintadesCover from '../assets/products/Pintades.png';
+import dindesCover from '../assets/products/dindes.jpg';
+import autresCover from '../assets/products/autres-volailles.jpg';
 
 const COVER_IMAGES: Record<string, string> = {
   Poulets: pouletsCover,
@@ -60,29 +60,24 @@ const PRODUCTS_DATA = [
   },
 ];
 
-// === Animations (inchangées, déjà parfaites) ===
+// === Animations ===
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.15 },
-  },
+  visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.15 } },
 };
 
 const cardVariants: Variants = {
   hidden: { opacity: 0, y: 70 },
   visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.2, 0, 0.2, 1] },
+    opacity: 1, y: 0,
+    transition: { duration: 0.7, ease: [0.2, 0, 0.2, 1] }
   },
 };
 
 const itemVariants: Variants = {
   hidden: { opacity: 0, x: -30 },
   visible: (i: number) => ({
-    opacity: 1,
-    x: 0,
+    opacity: 1, x: 0,
     transition: { delay: i * 0.07, duration: 0.5, ease: "easeOut" },
   }),
 };
@@ -108,7 +103,7 @@ export default function Products() {
           </p>
         </motion.div>
 
-        {/* GRILLE RESPONSIVE OPTIMISÉE */}
+        {/* GRILLE RESPONSIVE */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -117,35 +112,32 @@ export default function Products() {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8"
         >
           {PRODUCTS_DATA.map((cat) => (
-            <motion.div
-              key={cat.category}
-              variants={cardVariants}
-              layout
-              className="will-change-transform"
-              style={{ transform: "translateZ(0)" }}
-            >
+            <motion.div key={cat.category} variants={cardVariants} layout>
+
               <Card className="overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-500 border-border bg-card h-full flex flex-col rounded-2xl">
 
-                {/* Image de couverture responsive */}
+                {/* Image de couverture */}
                 <motion.div
                   whileHover={{ scale: 1.06 }}
                   transition={{ duration: 0.7, ease: "easeOut" }}
-                  className="relative aspect-[4/3] overflow-hidden bg-muted"
+                  className="relative aspect-[4/3] min-h-[200px] overflow-hidden bg-muted"
                 >
                   <img
                     src={COVER_IMAGES[cat.category]}
                     alt={cat.category}
                     loading="lazy"
-                    decoding="async"
+                    onError={(e) => { e.currentTarget.src = "/fallback.jpg"; }}
                     className="w-full h-full object-cover brightness-95 dark:brightness-75 transition-transform duration-700"
                   />
+
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
                   <CardTitle className="absolute bottom-4 left-4 text-2xl sm:text-3xl font-bold text-white drop-shadow-2xl">
                     {cat.category}
                   </CardTitle>
                 </motion.div>
 
-                {/* Liste des produits */}
+                {/* Liste */}
                 <CardHeader className="pt-5 pb-6 space-y-4 flex-1">
                   {cat.items.map((item, idx) => (
                     <motion.div
@@ -161,23 +153,30 @@ export default function Products() {
                         <h3 className="font-bold text-orange-700 dark:text-orange-400 text-base sm:text-lg leading-tight group-hover:text-orange-800 dark:group-hover:text-orange-300 transition-colors">
                           {item.name}
                         </h3>
+
                         {item.weight && (
-                          <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">{item.weight}</p>
+                          <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+                            {item.weight}
+                          </p>
                         )}
+
                         <span className="text-xl sm:text-2xl font-black text-red-600 dark:text-red-400 mt-1 block">
                           {item.price}
                         </span>
                       </div>
+
                       <Badge className="bg-green-600 dark:bg-green-500 text-white font-semibold text-xs sm:text-sm px-2.5 py-1 shadow-md whitespace-nowrap">
                         En stock
                       </Badge>
                     </motion.div>
                   ))}
                 </CardHeader>
+
               </Card>
             </motion.div>
           ))}
         </motion.div>
+
       </div>
     </section>
   );

@@ -129,8 +129,8 @@ function GalerieSection({
                 key={i}
                 onClick={() => setCurrentIndex(i)}
                 className={`transition-all rounded-full ${i === currentIndex
-                    ? `w-10 h-2 bg-${indicatorColor}`
-                    : 'w-2 h-2 bg-white/60 dark:bg-white/40'
+                  ? `w-10 h-2 bg-${indicatorColor}`
+                  : 'w-2 h-2 bg-white/60 dark:bg-white/40'
                   }`}
               />
             ))}
@@ -211,7 +211,7 @@ export default function Galerie() {
         location="Parc des Expositions d'Abidjan – Côte d'Ivoire"
         date="23 mai – 1er juin 2025"
         photos={photosSara}
-        description="Moments forts du concours animalier – Catégorie Élevage de Dindes. Remise du Premier Prix et des Volaille d'Or."
+        description="Moments forts du concours animalier – Catégorie Élevage de Dindes. Remise du Premier Prix de Volaille d'Or."
         bgClass="bg-gradient-to-b from-orange-50 to-background dark:from-orange-900/60 dark:to-background"
         badgeClass="bg-orange-100 dark:bg-orange-900/60 text-orange-800 dark:text-orange-300"
         gradientFrom="orange-600"

@@ -1,9 +1,15 @@
+import { useEffect, useState } from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CONTACT_INFO } from '@/lib/constants';
+
 import heroImage from '@/assets/hero-bg.jpg';
+import heroImage2 from '@/assets/hero-bg2.png';
 
 export default function Hero() {
+  const images = [heroImage, heroImage2];
+  const [currentIndex, setCurrentIndex] = useState(0);
+
   const scrollToProducts = () => {
     document.querySelector('#products')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -12,15 +18,35 @@ export default function Hero() {
     window.open(`https://wa.me/${CONTACT_INFO.whatsapp}`, '_blank');
   };
 
+  // Automatic background slider
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((i) => (i + 1) % images.length);
+    }, 5000); // change every 5 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image with Overlay */}
+    <section
+      id="hero"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+    >
+      {/* Background Slider */}
       <div className="absolute inset-0 z-0">
-        <img
-          src={heroImage}
-          alt="Volailles d'Or"
-          className="w-full h-full object-cover"
-        />
+        {images.map((img, index) => (
+          <img
+            key={index}
+            src={img}
+            alt="Volailles d'Or"
+            className={`
+              w-full h-full object-cover absolute inset-0 transition-opacity duration-[1500ms]
+              ${index === currentIndex ? 'opacity-100' : 'opacity-0'}
+            `}
+          />
+        ))}
+
+        {/* Overlay gradient */}
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/60 dark:from-background/98 dark:via-background/90 dark:to-background/70" />
       </div>
 

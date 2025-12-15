@@ -1,4 +1,5 @@
-// components/Services.tsx
+'use client';
+
 import {
   Truck,
   ClipboardList,
@@ -21,6 +22,25 @@ const iconMap = {
   PackageCheck,
 } as const;
 
+/* Variants optimisés */
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.08,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: 'easeOut' },
+  },
+};
+
 export default function Services() {
   const handleServiceClick = () => {
     sessionStorage.setItem('cameFromService', 'true');
@@ -32,15 +52,15 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="py-20 lg:py-32 bg-gradient-to-b from-background to-orange-50/50 dark:to-orange-950/40 overflow-hidden"
+      className="relative py-20 lg:py-32 bg-gradient-to-b from-background to-orange-50/50 dark:to-orange-950/40 overflow-hidden"
     >
       <div className="container mx-auto px-4 lg:px-8">
-        {/* Titre */}
+        {/* TITRE */}
         <motion.div
-          initial={{ opacity: 0, y: -50 }}
+          initial={{ opacity: 0, y: -30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.9, ease: 'easeOut' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
           className="text-center mb-16 lg:mb-24"
         >
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-black mb-6">
@@ -50,12 +70,18 @@ export default function Services() {
             </span>
           </h2>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto">
-            Cliquez sur le service qui vous intéresse → on vous rappelle sous 1h
+            Cliquez sur le service qui vous intéresse → rappel sous 1h
           </p>
         </motion.div>
 
-        {/* Grille des cartes */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        {/* CARTES */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-80px' }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto"
+        >
           {SERVICES.map((service, index) => {
             const Icon = iconMap[service.icon];
             const isPopular = index < 3;
@@ -63,80 +89,82 @@ export default function Services() {
             return (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, y: 80 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: index * 0.12 }}
-                whileHover={{ y: -20, scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={handleServiceClick}
-                className="group relative cursor-pointer"
+                variants={cardVariants}
+                whileHover={{ y: -10 }}
+                whileTap={{ scale: 0.98 }}
+                className="group relative"
               >
                 <Card
                   className={`
                     relative h-full overflow-hidden rounded-3xl border-2
-                    bg-card/90 backdrop-blur-lg shadow-xl transition-all duration-500
+                    bg-card/90 backdrop-blur-md shadow-lg transition-all duration-300
                     ${isPopular
-                      ? 'border-orange-400/70 dark:border-orange-600/70'
+                      ? 'border-orange-400/70'
                       : 'border-border'
                     }
-                    group-hover:border-orange-500 dark:group-hover:border-orange-400
-                    group-hover:shadow-2xl group-hover:shadow-orange-500/20
+                    group-hover:border-orange-500
+                    group-hover:shadow-orange-500/20 group-hover:shadow-xl
                   `}
                 >
-                  {/* Badge Populaire */}
+                  {/* BADGE */}
                   {isPopular && (
-                    <div className="absolute -top-4 -right-4 z-20">
-                      <span className="bg-gradient-to-r from-orange-500 to-red-600 text-white text-xs font-bold uppercase px-5 py-2 rounded-full shadow-2xl border border-white/30">
-                        Populaire
-                      </span>
-                    </div>
+                    <span className="absolute top-4 right-4 z-10 bg-gradient-to-r from-orange-500 to-red-600 text-white text-xs font-bold px-4 py-1 rounded-full shadow-md">
+                      Populaire
+                    </span>
                   )}
 
                   <div className="p-8 lg:p-10 text-center">
+                    {/* ICON */}
                     <motion.div
-                      animate={isPopular ? { scale: [1, 1.2, 1] } : {}}
-                      transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                      whileHover={{ scale: 1.12 }}
+                      transition={{ duration: 0.25 }}
                       className={`
-                        w-24 h-24 mx-auto mb-8 rounded-3xl flex items-center justify-center shadow-2xl
+                        w-24 h-24 mx-auto mb-8 rounded-3xl flex items-center justify-center
+                        shadow-xl
                         ${isPopular
                           ? 'bg-gradient-to-br from-orange-500 to-red-600'
-                          : 'bg-muted/80 group-hover:bg-orange-100 dark:group-hover:bg-orange-900/40'
+                          : 'bg-muted group-hover:bg-orange-100 dark:group-hover:bg-orange-900/40'
                         }
                       `}
                     >
                       <Icon
                         className={`w-12 h-12 ${isPopular
-                          ? 'text-white drop-shadow-2xl'
-                          : 'text-orange-600 dark:text-orange-400 group-hover:text-orange-700'
+                          ? 'text-white'
+                          : 'text-orange-600 dark:text-orange-400'
                           }`}
                       />
                     </motion.div>
 
-                    <CardTitle className="text-2xl lg:text-3xl font-bold mb-5">
+                    <CardTitle className="text-2xl lg:text-3xl font-bold mb-4">
                       {service.name}
                     </CardTitle>
 
-                    <CardDescription className="text-base lg:text-lg leading-relaxed text-muted-foreground mb-8">
+                    <CardDescription className="text-base lg:text-lg text-muted-foreground mb-6">
                       {service.description}
                     </CardDescription>
 
-                    <motion.div className="flex justify-center">
-                      <ArrowRight className="w-10 h-10 text-orange-600 dark:text-orange-400 opacity-0 group-hover:opacity-100 translate-x-0 group-hover:translate-x-6 transition-all duration-700" />
-                    </motion.div>
+                    {/* CTA */}
+                    <button
+                      onClick={handleServiceClick}
+                      className="inline-flex items-center gap-2 font-semibold text-orange-600 dark:text-orange-400
+                      hover:text-orange-700 transition-all"
+                    >
+                      Demander ce service
+                      <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" />
+                    </button>
                   </div>
                 </Card>
               </motion.div>
             );
           })}
-        </div>
+        </motion.div>
 
-        {/* CTA final */}
+        {/* CTA FINAL */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
+          transition={{ delay: 0.4 }}
           className="text-center mt-20"
         >
           <p className="text-lg md:text-xl text-muted-foreground">
@@ -145,12 +173,11 @@ export default function Services() {
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
-                sessionStorage.setItem('cameFromService', 'true');
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                handleServiceClick();
               }}
-              className="font-bold text-orange-600 dark:text-orange-400 hover:text-orange-700 underline underline-offset-8 decoration-2 hover:decoration-4 transition-all"
+              className="font-bold text-orange-600 dark:text-orange-400 underline underline-offset-8"
             >
-              Contactez-nous maintenant → rappel sous 1h garanti
+              Contactez-nous maintenant
             </a>
           </p>
         </motion.div>

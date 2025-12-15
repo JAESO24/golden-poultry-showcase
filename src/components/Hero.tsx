@@ -5,52 +5,57 @@ import { CONTACT_INFO } from '@/lib/constants';
 
 import heroImage from '@/assets/hero-bg.jpg';
 import heroImage2 from '@/assets/hero-bg2.png';
+import heroImage3 from '@/assets/hero-bg3.png';
 
 export default function Hero() {
-  const images = [heroImage, heroImage2];
+  const images = [heroImage, heroImage2, heroImage3];
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const scrollToProducts = () => {
-    document.querySelector('#products')?.scrollIntoView({ behavior: 'smooth' });
+    document
+      .querySelector('#products')
+      ?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const openWhatsApp = () => {
-    window.open(`https://wa.me/${CONTACT_INFO.whatsapp}`, '_blank');
+    if (!CONTACT_INFO?.whatsapp) return;
+    window.open(`https://wa.me/${CONTACT_INFO.whatsapp}`, '_blank', 'noopener');
   };
 
-  // Automatic background slider
+  // 🔁 Automatic background slider
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentIndex((i) => (i + 1) % images.length);
-    }, 5000); // change every 5 seconds
+      setCurrentIndex((prev) => (prev + 1) % images.length);
+    }, 5000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [images.length]);
 
   return (
     <section
       id="hero"
+      aria-label="Section principale Volailles d'Or"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Background Slider */}
+      {/* 🔳 Background Slider */}
       <div className="absolute inset-0 z-0">
         {images.map((img, index) => (
           <img
             key={index}
             src={img}
-            alt="Volailles d'Or"
-            className={`
-              w-full h-full object-cover absolute inset-0 transition-opacity duration-[1500ms]
+            alt="Volailles d'Or - Produits avicoles de qualité"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1500ms]
               ${index === currentIndex ? 'opacity-100' : 'opacity-0'}
             `}
           />
         ))}
 
-        {/* Overlay gradient */}
+        {/* 🌫️ Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/60 dark:from-background/98 dark:via-background/90 dark:to-background/70" />
       </div>
 
-      {/* Content */}
+      {/* 📝 Content */}
       <div className="container mx-auto px-4 lg:px-8 relative z-10 py-32">
         <div className="max-w-3xl animate-fade-in">
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
@@ -75,7 +80,7 @@ export default function Hero() {
               className="bg-gradient-primary hover:opacity-90 text-white shadow-elegant group"
             >
               Découvrir nos produits
-              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Button>
 
             <Button
@@ -91,7 +96,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll Indicator */}
+      {/* ⬇️ Scroll Indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce z-10">
         <div className="w-6 h-10 border-2 border-primary rounded-full flex items-start justify-center p-2">
           <div className="w-1 h-3 bg-primary rounded-full animate-pulse-slow" />

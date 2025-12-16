@@ -7,21 +7,18 @@ import { Badge } from '@/components/ui/badge';
 import photo1 from "../assets/galerie/1.jpg";
 import photo2 from "../assets/galerie/2.jpg";
 import photo3 from "../assets/galerie/3.jpg";
-import photo4 from "../assets/galerie/4.jpg";
 import photo5 from "../assets/galerie/5.jpg";
-import photo6 from "../assets/galerie/6.jpg";
 import photo7 from "../assets/galerie/7.jpg";
 import photo8 from "../assets/galerie/8.jpg";
 import photo9 from "../assets/galerie/9.jpg";
 import photo10 from "../assets/galerie/10.jpg";
 import photo11 from "../assets/galerie/11.jpg";
 import photo12 from "../assets/galerie/12.jpg";
-import photo13 from "../assets/galerie/13.jpg";
 import photo14 from "../assets/galerie/14.jpg";
 
 const photosAmbassade = [
-  photo1, photo2, photo3, photo4, photo5, photo6, photo7,
-  photo8, photo9, photo10, photo11, photo12, photo13, photo14,
+  photo1, photo2, photo3, photo5, photo7,
+  photo8, photo9, photo10, photo11, photo12,photo14,
 ];
 
 // === Photos SARA 2025 (6 photos) ===

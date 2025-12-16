@@ -160,7 +160,6 @@ export default function Products() {
 
                 {/* CONTENT */}
                 <div className="p-6 max-h-[65vh] overflow-y-auto">
-
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {activeCategory.items.map((item: any, i: number) => (
                       <motion.div key={i} whileHover={{ y: -6 }}>
@@ -168,7 +167,11 @@ export default function Products() {
 
                           {/* IMAGE */}
                           <div
-                            className={`relative ${IMAGE_SIZE[item.size]} flex justify-center bg-white`}
+                            className={`relative ${
+                              activeCategory.category === 'Autres Produits'
+                                ? IMAGE_SIZE['md'] // <- images plus grandes
+                                : IMAGE_SIZE[item.size]
+                            } flex justify-center bg-white`}
                           >
                             <img
                               src={item.image || activeCategory.image}
@@ -201,7 +204,6 @@ export default function Products() {
                       </motion.div>
                     ))}
                   </div>
-
                 </div>
               </motion.div>
             </motion.div>

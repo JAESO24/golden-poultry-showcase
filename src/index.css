@@ -2,10 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
+/* Définition du design system avec HSL */
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -84,14 +81,17 @@ All colors MUST be HSL.
   html {
     scroll-behavior: smooth;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* --- Style pour empêcher le scroll derrière le SplashScreen --- */
+  body.splash-open {
+    overflow: hidden;
   }
 }

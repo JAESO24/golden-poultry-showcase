@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { MapPin, Calendar, Users, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
-// === Photos Ambassade (14 photos) ===
+// === Photos Ambassade (11 photos) ===
 import photo1 from "../assets/galerie/1.jpg";
 import photo2 from "../assets/galerie/2.jpg";
 import photo3 from "../assets/galerie/3.jpg";
@@ -18,7 +18,7 @@ import photo14 from "../assets/galerie/14.jpg";
 
 const photosAmbassade = [
   photo1, photo2, photo3, photo5, photo7,
-  photo8, photo9, photo10, photo11, photo12,photo14,
+  photo8, photo9, photo10, photo11, photo12, photo14,
 ];
 
 // === Photos SARA 2025 (6 photos) ===
@@ -114,8 +114,7 @@ function GalerieSection({
                 key={i}
                 src={src}
                 alt={`Photo ${i + 1}`}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${i === currentIndex ? 'opacity-100' : 'opacity-0'
-                  }`}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${i === currentIndex ? 'opacity-100' : 'opacity-0'}`}
                 onClick={() => openLightbox(src)}
               />
             ))}
@@ -191,7 +190,7 @@ export default function Galerie() {
         location="Ambassade des États-Unis – Abidjan"
         date="15 novembre 2025"
         photos={photosAmbassade}
-        description="Une journée mémorable de partenariat et de partage avec nos partenaires américains à l’occasion de Thanksgiving."
+        description="Le 15 novembre 2025, nous avons eu l’honneur de visiter l’Ambassade des États-Unis à Abidjan. Cette journée riche en échanges et rencontres a été l’occasion de renforcer les partenariats bilatéraux, d’échanger sur des projets communs et de découvrir les initiatives culturelles et économiques soutenues par l’ambassade. Les participants ont pu partager des expériences, établir de nouveaux contacts et immortaliser ces moments à travers une série de photos illustrant la convivialité et la coopération entre nos équipes et nos partenaires américains."
         bgClass="bg-gradient-to-b from-background to-orange-50/50 dark:to-orange-950/40"
         gradientFrom="orange-600"
         gradientTo="amber-600"
@@ -208,7 +207,7 @@ export default function Galerie() {
         location="Parc des Expositions d'Abidjan – Côte d'Ivoire"
         date="23 mai – 1er juin 2025"
         photos={photosSara}
-        description="Moments forts du concours animalier – Catégorie Élevage de Dindes. Remise du Premier Prix de Volaille d'Or."
+        description="Le concours SARA 2025 a été l’événement phare de l’élevage et de l’agriculture en Côte d’Ivoire, avec la remise des prix Volaille d’Or. Du 23 mai au 1er juin 2025, les passionnés et professionnels du secteur se sont réunis au Parc des Expositions d’Abidjan pour présenter leurs meilleures volailles et échanger autour des pratiques d’élevage innovantes. Cette édition a mis en lumière l’excellence et la créativité des éleveurs, et notre participation a été marquée par la remise du Premier Prix dans la catégorie Élevage de Dindes, immortalisée dans une série de photos capturant les moments forts de ce concours prestigieux."
         bgClass="bg-gradient-to-b from-orange-50 to-background dark:from-orange-900/60 dark:to-background"
         badgeClass="bg-orange-100 dark:bg-orange-900/60 text-orange-800 dark:text-orange-300"
         gradientFrom="orange-600"

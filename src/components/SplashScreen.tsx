@@ -1,5 +1,5 @@
 // src/components/SplashScreen.tsx
-import pubImage from "../assets/pub-volaillesdor.png"; // chemin relatif depuis components
+import pubImage from "../assets/pub-volaillesdor.jpg"; // chemin relatif depuis components
 
 interface SplashScreenProps {
   onClose: () => void;

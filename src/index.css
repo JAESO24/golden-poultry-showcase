@@ -2,7 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Définition du design system avec HSL */
+/* ────────────────────────────────────────────────
+   DESIGN SYSTEM - Variables HSL (inchangé)
+   ──────────────────────────────────────────────── */
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -87,11 +89,81 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground min-h-screen antialiased;
   }
 
-  /* --- Style pour empêcher le scroll derrière le SplashScreen --- */
   body.splash-open {
     overflow: hidden;
   }
+}
+/* ────────────────────────────────────────────────
+   CAROUSEL MARQUEE – Auto + Manuel (final)
+   ──────────────────────────────────────────────── */
+
+/* Animation marquee fluide */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Conteneur principal */
+.marquee-container {
+  @apply relative overflow-hidden py-4;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+/* Track (ligne qui défile) */
+.marquee-track {
+  @apply flex whitespace-nowrap will-change-transform;
+  animation-name: marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: 50s;
+  animation-play-state: running;
+}
+
+/* Pause automatique au hover */
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Mode manuel (clic flèches / scroll user) */
+.marquee-track.manual {
+  animation: none !important;
+  transform: translateX(0); /* laisse le scroll natif gérer */
+}
+
+/* Scroll natif fluide */
+.marquee-track {
+  scroll-behavior: smooth;
+}
+
+/* Variantes de vitesse (optionnel) */
+.marquee-track.fast {
+  animation-duration: 30s;
+}
+
+.marquee-track.normal {
+  animation-duration: 50s;
+}
+
+.marquee-track.slow {
+  animation-duration: 75s;
 }

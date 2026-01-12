@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { X } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // ================= IMAGES PAR CATÉGORIE =================
@@ -25,6 +25,19 @@ import ailesImg from '../assets/products/Ailes.jpg';
 import pattesImg from '../assets/products/Pattes.jpg';
 import oeufsImg from '../assets/products/Oeufs.jpg';
 import gesiersImg from '../assets/products/Gésiers.jpg';
+
+// ================= ANNONCES =================
+import pubPattes from '../assets/products/pattes-de-poulet-1000.png';
+import pubGesiers from '../assets/products/gesiers-3000.png';
+import pubAiles from '../assets/products/ailes-2500.png';
+import pubCuisses from '../assets/products/cuisses-2800.png';
+import pubBlancs from '../assets/products/blancs-4500.png';
+import adPouletChair from '../assets/products/poulet-de-chair-2500.png';
+import adDindeChair from '../assets/products/dinde-de-chair-35000.png';
+import adPouletHybride from '../assets/products/poulet-hybride-5000.png';
+import adDindonAfricain from '../assets/products/dindon-africain-45000.png';
+import adPondeuses from '../assets/products/pondeuses-5000.png';
+import adPintade from '../assets/products/pintade-7000.png';
 
 // ================= CONFIG =================
 const COVER_IMAGES: Record<string, string> = {
@@ -50,25 +63,17 @@ const PRODUCTS_DATA = [
       { name: 'Poulet Pro Max', weight: '1,2–1,3 kg', price: '2 700 F', size: 'md' },
       { name: 'Poulet Apoutchou', weight: '1,3–1,5 kg', price: '3 500 F', size: 'md' },
       { name: 'Poulet Tassaba', weight: '2,5 kg+', price: '6 000 F', size: 'lg' },
-      { name: 'Coquelets', price: 'À partir de 3 000 F', size: 'sm' },
-      { name: 'Pondeuses', price: 'À partir de 5 000 F', size: 'sm' },
     ],
   },
   {
     category: 'Pintades',
     image: pintadeImg,
-    items: [
-      { name: 'Pintades Africaines', price: 'À partir de 8 000 F', size: 'md' },
-      { name: 'Pintades de chair', price: 'À partir de 7 000 F', size: 'md' },
-    ],
+    items: [{ name: 'Pintades de chair', price: 'À partir de 7 000 F', size: 'md' }],
   },
   {
     category: 'Dindes',
     image: dindeImg,
-    items: [
-      { name: 'Dindes', price: 'À partir de 35 000 F', size: 'lg' },
-      { name: 'Dindons Africains', price: 'À partir de 35 000 F', size: 'lg' },
-    ],
+    items: [{ name: 'Dindes', price: 'À partir de 35 000 F', size: 'lg' }],
   },
   {
     category: 'Autres Produits',
@@ -83,36 +88,70 @@ const PRODUCTS_DATA = [
   },
 ];
 
+// ================= ADS (CLONÉES) =================
+const ADS = [
+  pubPattes,
+  pubGesiers,
+  pubAiles,
+  pubCuisses,
+  pubBlancs,
+  adPouletChair,
+  adDindeChair,
+  adPouletHybride,
+  adDindonAfricain,
+  adPondeuses,
+  adPintade,
+];
+
+const INFINITE_ADS = [...ADS, ...ADS];
+
 export default function Products() {
   const [activeCategory, setActiveCategory] = useState<any>(null);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [paused, setPaused] = useState(false);
+  const marqueeRef = useRef<HTMLDivElement>(null);
+
+  // ================= AUTO SCROLL INFINI =================
+  useEffect(() => {
+    if (paused) return;
+
+    const el = marqueeRef.current;
+    if (!el) return;
+
+    const speed = 0.6;
+
+    const interval = setInterval(() => {
+      el.scrollLeft += speed;
+
+      if (el.scrollLeft >= el.scrollWidth / 2) {
+        el.scrollLeft = 0;
+      }
+    }, 16);
+
+    return () => clearInterval(interval);
+  }, [paused]);
+
+  const manualScroll = (dir: number) => {
+    if (!marqueeRef.current) return;
+    setPaused(true);
+    marqueeRef.current.scrollBy({ left: dir, behavior: 'smooth' });
+    setTimeout(() => setPaused(false), 4000);
+  };
 
   return (
-    <section id="products" className="py-20 bg-background">
+    <section className="py-20 bg-background">
       <div className="container mx-auto px-4">
 
-        {/* ===== TITRE ===== */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-orange-600">
-            Nos Produits
-          </h2>
-          <p className="text-muted-foreground mt-4 text-lg">
-            Cliquez sur une catégorie pour voir les détails
-          </p>
-        </div>
-
         {/* ===== CATÉGORIES ===== */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
           {PRODUCTS_DATA.map((cat) => (
-            <motion.div key={cat.category} whileHover={{ scale: 1.04 }}>
+            <motion.div key={cat.category} whileHover={{ scale: 1.05 }}>
               <Card
                 onClick={() => setActiveCategory(cat)}
-                className="cursor-pointer overflow-hidden rounded-2xl shadow-lg"
+                className="cursor-pointer overflow-hidden rounded-2xl"
               >
                 <div className="relative h-44">
-                  <img
-                    src={COVER_IMAGES[cat.category]}
-                    className="w-full h-full object-cover"
-                  />
+                  <img src={COVER_IMAGES[cat.category]} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-black/60" />
                   <h3 className="absolute inset-0 flex items-center justify-center text-2xl font-bold text-white">
                     {cat.category}
@@ -123,89 +162,67 @@ export default function Products() {
           ))}
         </div>
 
-        {/* ===== MODAL ===== */}
+        {/* ===== CAROUSEL INFINI ===== */}
+        <div className="relative">
+          <Button onClick={() => manualScroll(-500)} className="absolute left-2 top-1/2 z-10">
+            <ChevronLeft />
+          </Button>
+
+          <Button onClick={() => manualScroll(500)} className="absolute right-2 top-1/2 z-10">
+            <ChevronRight />
+          </Button>
+
+          <div
+            ref={marqueeRef}
+            className="flex overflow-x-auto scrollbar-hide gap-10 px-16"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onTouchStart={() => setPaused(true)}
+            onTouchEnd={() => setPaused(false)}
+          >
+            {INFINITE_ADS.map((img, i) => (
+              <motion.img
+                key={i}
+                src={img}
+                onClick={() => setSelectedImage(img)}
+                className="w-[480px] h-[420px] object-contain cursor-pointer"
+                whileHover={{ scale: 1.05 }}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* ===== MODAL PRODUITS ===== */}
         <AnimatePresence>
           {activeCategory && (
-            <motion.div
-              className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center px-4"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            >
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.9, opacity: 0 }}
-                className="bg-white max-w-4xl w-full rounded-2xl overflow-hidden shadow-2xl"
-              >
-                {/* HEADER */}
-                <div className="relative h-52">
-                  <img
-                    src={COVER_IMAGES[activeCategory.category]}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-black/60" />
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    className="absolute top-4 right-4 text-white"
-                    onClick={() => setActiveCategory(null)}
-                  >
-                    <X />
-                  </Button>
-                  <h3 className="absolute bottom-4 left-6 text-3xl font-bold text-white">
-                    {activeCategory.category}
-                  </h3>
-                </div>
-
-                {/* CONTENT */}
-                <div className="p-6 max-h-[65vh] overflow-y-auto">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    {activeCategory.items.map((item: any, i: number) => (
-                      <motion.div key={i} whileHover={{ y: -6 }}>
-                        <Card className="rounded-2xl overflow-hidden shadow-md">
-
-                          {/* IMAGE */}
-                          <div
-                            className={`relative ${
-                              activeCategory.category === 'Autres Produits'
-                                ? IMAGE_SIZE['md'] // <- images plus grandes
-                                : IMAGE_SIZE[item.size]
-                            } flex justify-center bg-white`}
-                          >
-                            <img
-                              src={item.image || activeCategory.image}
-                              alt={item.name}
-                              className="object-contain h-full p-4"
-                            />
-                            <Badge className="absolute top-3 right-3 bg-green-600 text-white">
-                              Disponible
-                            </Badge>
-                          </div>
-
-                          {/* INFOS */}
-                          <div className="p-4 space-y-1">
-                            <h4 className="font-bold text-orange-700 text-lg">
-                              {item.name}
-                            </h4>
-
-                            {item.weight && (
-                              <p className="text-sm text-muted-foreground">
-                                Poids : {item.weight}
-                              </p>
-                            )}
-
-                            <p className="text-xl font-extrabold text-red-600">
-                              {item.price}
-                            </p>
-                          </div>
-
-                        </Card>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
+            <motion.div className="fixed inset-0 z-50 bg-black/70 flex justify-center items-center">
+              <motion.div className="bg-white max-w-4xl w-full rounded-2xl overflow-hidden">
+                <Button
+                  onClick={() => setActiveCategory(null)}
+                  className="absolute top-4 right-4"
+                  size="icon"
+                >
+                  <X />
+                </Button>
               </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* ===== APERÇU IMAGE GRAND FORMAT ===== */}
+        <AnimatePresence>
+          {selectedImage && (
+            <motion.div
+              className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
+              onClick={() => setSelectedImage(null)}
+            >
+              <motion.img
+                src={selectedImage}
+                className="max-w-[95vw] max-h-[95vh] object-contain"
+                initial={{ scale: 0.9 }}
+                animate={{ scale: 1 }}
+                exit={{ scale: 0.9 }}
+              />
             </motion.div>
           )}
         </AnimatePresence>

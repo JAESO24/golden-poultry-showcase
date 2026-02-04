@@ -38,6 +38,8 @@ import adPouletHybride from '../assets/products/poulet-hybride-5000.png';
 import adDindonAfricain from '../assets/products/dindon-africain-45000.png';
 import adPondeuses from '../assets/products/pondeuses-5000.png';
 import adPintade from '../assets/products/pintade-7000.png';
+import adCou from '../assets/products/cou-de-poulet-1000.png';
+import adLapin from "../assets/products/lapin-8000.png";
 
 // ================= CONFIG =================
 const COVER_IMAGES: Record<string, string> = {
@@ -101,6 +103,8 @@ const ADS = [
   adDindonAfricain,
   adPondeuses,
   adPintade,
+  adCou,
+  adLapin,
 ];
 
 const INFINITE_ADS = [...ADS, ...ADS];

@@ -5,31 +5,20 @@ import { Badge } from '@/components/ui/badge';
 
 // === Photos Ambassade (11 photos) ===
 import photo1 from "../assets/galerie/1.jpg";
-import photo2 from "../assets/galerie/2.jpg";
-import photo3 from "../assets/galerie/3.jpg";
-import photo5 from "../assets/galerie/5.jpg";
-import photo7 from "../assets/galerie/7.jpg";
-import photo8 from "../assets/galerie/8.jpg";
-import photo9 from "../assets/galerie/9.jpg";
 import photo10 from "../assets/galerie/10.jpg";
-import photo11 from "../assets/galerie/11.jpg";
-import photo12 from "../assets/galerie/12.jpg";
 import photo14 from "../assets/galerie/14.jpg";
 
 const photosAmbassade = [
-  photo1, photo2, photo3, photo5, photo7,
-  photo8, photo9, photo10, photo11, photo12, photo14,
+  photo1, photo10, photo14,
 ];
 
 // === Photos SARA 2025 (6 photos) ===
 import SARA1 from "../assets/galerie/SARA1.jpg";
-import SARA2 from "../assets/galerie/SARA2.jpg";
 import SARA3 from "../assets/galerie/SARA3.jpg";
 import SARA4 from "../assets/galerie/SARA4.jpg";
 import SARA5 from "../assets/galerie/SARA5.jpg";
-import SARA6 from "../assets/galerie/SARA6.jpg";
 
-const photosSara = [SARA1, SARA2, SARA3, SARA4, SARA5, SARA6];
+const photosSara = [SARA1, SARA3, SARA4, SARA5];
 
 function GalerieSection({
   title,
@@ -190,7 +179,7 @@ export default function Galerie() {
         location="Ambassade des États-Unis – Abidjan"
         date="15 novembre 2025"
         photos={photosAmbassade}
-        description="Le 15 novembre 2025, nous avons eu l’honneur de visiter l’Ambassade des États-Unis à Abidjan. Cette journée riche en échanges et rencontres a été l’occasion de renforcer les partenariats bilatéraux, d’échanger sur des projets communs et de découvrir les initiatives culturelles et économiques soutenues par l’ambassade. Les participants ont pu partager des expériences, établir de nouveaux contacts et immortaliser ces moments à travers une série de photos illustrant la convivialité et la coopération entre nos équipes et nos partenaires américains."
+        description="À l’occasion de Thanksgiving, notre Directeur Général et son équipe ont eu le plaisir d’être reçus par l’Ambassadrice des États-Unis en Côte d’Ivoire, S.E. Madame Jessica Davis Ba.Cette rencontre conviviale a été une belle opportunité de renforcer nos liens et d'échanger sur nos projets communs dans un esprit de partage et de coopération. Un grand merci à l’Ambassadrice et à ses équipes pour cet accueil si chaleureux !."
         bgClass="bg-gradient-to-b from-background to-orange-50/50 dark:to-orange-950/40"
         gradientFrom="orange-600"
         gradientTo="amber-600"
@@ -207,7 +196,7 @@ export default function Galerie() {
         location="Parc des Expositions d'Abidjan – Côte d'Ivoire"
         date="23 mai – 1er juin 2025"
         photos={photosSara}
-        description="Le concours SARA 2025 a été l’événement phare de l’élevage et de l’agriculture en Côte d’Ivoire, avec la remise des prix Volaille d’Or. Du 23 mai au 1er juin 2025, les passionnés et professionnels du secteur se sont réunis au Parc des Expositions d’Abidjan pour présenter leurs meilleures volailles et échanger autour des pratiques d’élevage innovantes. Cette édition a mis en lumière l’excellence et la créativité des éleveurs, et notre participation a été marquée par la remise du Premier Prix dans la catégorie Élevage de Dindes, immortalisée dans une série de photos capturant les moments forts de ce concours prestigieux."
+        description="Le Salon International de l’Agriculture et des Ressources Animales (SARA 2025) a refermé ses portes au Parc des Expositions d’Abidjan. Plus qu'un simple rendez-vous, ce salon a été pour nous une véritable consécration.Nous sommes fiers d’avoir été sacrés Lauréat du Prix Spécial de la Promotion de l’Élevage Moderne de Dinde.Cette distinction récompense notre engagement pour l'innovation et l'excellence dans le secteur avicole ivoirien. Un immense merci à nos équipes et à nos partenaires pour cette belle aventure !"
         bgClass="bg-gradient-to-b from-orange-50 to-background dark:from-orange-900/60 dark:to-background"
         badgeClass="bg-orange-100 dark:bg-orange-900/60 text-orange-800 dark:text-orange-300"
         gradientFrom="orange-600"

@@ -1,26 +1,11 @@
 'use client';
 
 import {
-  Truck,
-  ClipboardList,
-  Building2,
-  Baby,
-  Lightbulb,
-  PackageCheck,
   ArrowRight,
 } from 'lucide-react';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { SERVICES } from '@/lib/constants';
 import { motion } from 'framer-motion';
-
-const iconMap = {
-  Truck,
-  ClipboardList,
-  Building2,
-  Baby,
-  Lightbulb,
-  PackageCheck,
-} as const;
 
 /* Variants optimisés */
 const containerVariants = {
@@ -83,7 +68,7 @@ export default function Services() {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto"
         >
           {SERVICES.map((service, index) => {
-            const Icon = iconMap[service.icon];
+            // Modification : On utilise service.image au lieu du map d'icônes Lucide
             const isPopular = index < 3;
 
             return (
@@ -114,24 +99,23 @@ export default function Services() {
                   )}
 
                   <div className="p-8 lg:p-10 text-center">
-                    {/* ICON */}
+                    {/* ICON MODIFIÉ : Utilisation de la balise img avec l'image importée */}
                     <motion.div
                       whileHover={{ scale: 1.12 }}
                       transition={{ duration: 0.25 }}
                       className={`
                         w-24 h-24 mx-auto mb-8 rounded-3xl flex items-center justify-center
-                        shadow-xl
+                        shadow-xl p-5
                         ${isPopular
                           ? 'bg-gradient-to-br from-orange-500 to-red-600'
                           : 'bg-muted group-hover:bg-orange-100 dark:group-hover:bg-orange-900/40'
                         }
                       `}
                     >
-                      <Icon
-                        className={`w-12 h-12 ${isPopular
-                          ? 'text-white'
-                          : 'text-orange-600 dark:text-orange-400'
-                          }`}
+                      <img
+                        src={service.image}
+                        alt={service.name}
+                        className={`w-full h-full object-contain ${isPopular ? 'brightness-0 invert' : ''}`}
                       />
                     </motion.div>
 
@@ -149,7 +133,7 @@ export default function Services() {
                       className="inline-flex items-center gap-2 font-semibold text-orange-600 dark:text-orange-400
                       hover:text-orange-700 transition-all"
                     >
-                      Demander ce service
+                      Demander un devis
                       <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" />
                     </button>
                   </div>

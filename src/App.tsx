@@ -9,7 +9,14 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
+// Passer à false pour restaurer l'affichage normal du site
+const IS_DISABLED = true;
+
 const App = () => {
+  if (IS_DISABLED) {
+    return <div className="fixed inset-0 bg-white z-[99999]" />;
+  }
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>

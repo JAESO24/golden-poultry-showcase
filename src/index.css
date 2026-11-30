@@ -16,16 +16,16 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 10%;
 
-    --primary: 14 100% 60%;
+    --primary: 28 96% 53%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 92% 60%;
+    --secondary: 23 100% 36%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 45%;
 
-    --accent: 14 100% 85%;
+    --accent: 28 100% 91%;
     --accent-foreground: 0 0% 10%;
 
     --destructive: 0 84% 60%;
@@ -33,137 +33,19 @@
 
     --border: 0 0% 90%;
     --input: 0 0% 90%;
-    --ring: 14 100% 60%;
+    --ring: 28 96% 53%;
 
     --radius: 0.75rem;
 
-    --gradient-primary: linear-gradient(135deg, hsl(14 100% 60%), hsl(0 92% 60%));
-    --gradient-secondary: linear-gradient(180deg, hsl(14 100% 85%), hsl(0 92% 70%));
-    --shadow-elegant: 0 10px 30px -10px hsl(14 100% 60% / 0.3);
+    --gradient-primary: linear-gradient(135deg, hsl(28 96% 53%), hsl(23 100% 36%));
+    --gradient-secondary: linear-gradient(180deg, hsl(28 100% 96%), hsl(28 100% 88%));
+    --shadow-elegant: 0 10px 30px -10px hsl(28 96% 53% / 0.3);
     --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.1);
-  }
-
-  .dark {
-    --background: 222 47% 6%;
-    --foreground: 0 0% 92%;
-
-    --card: 217 33% 11%;
-    --card-foreground: 0 0% 92%;
-
-    --popover: 222 47% 6%;
-    --popover-foreground: 0 0% 92%;
-
-    --primary: 14 100% 60%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 0 92% 60%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 217 33% 17%;
-    --muted-foreground: 0 0% 65%;
-
-    --accent: 217 33% 17%;
-    --accent-foreground: 0 0% 92%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 14 100% 60%;
-
-    --gradient-primary: linear-gradient(135deg, hsl(14 100% 60%), hsl(0 92% 60%));
-    --gradient-secondary: linear-gradient(180deg, hsl(14 100% 50%), hsl(0 92% 50%));
-    --shadow-elegant: 0 10px 30px -10px hsl(14 100% 60% / 0.5);
-    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
   }
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   * {
     @apply border-border;
   }
-
-  body {
-    @apply bg-background text-foreground min-h-screen antialiased;
-  }
-
-  body.splash-open {
-    overflow: hidden;
-  }
-}
-/* ────────────────────────────────────────────────
-   CAROUSEL MARQUEE – Auto + Manuel (final)
-   ──────────────────────────────────────────────── */
-
-/* Animation marquee fluide */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Conteneur principal */
-.marquee-container {
-  @apply relative overflow-hidden py-4;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 8%,
-    black 92%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 8%,
-    black 92%,
-    transparent 100%
-  );
-}
-
-/* Track (ligne qui défile) */
-.marquee-track {
-  @apply flex whitespace-nowrap will-change-transform;
-  animation-name: marquee;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-duration: 50s;
-  animation-play-state: running;
-}
-
-/* Pause automatique au hover */
-.marquee-container:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-/* Mode manuel (clic flèches / scroll user) */
-.marquee-track.manual {
-  animation: none !important;
-  transform: translateX(0); /* laisse le scroll natif gérer */
-}
-
-/* Scroll natif fluide */
-.marquee-track {
-  scroll-behavior: smooth;
-}
-
-/* Variantes de vitesse (optionnel) */
-.marquee-track.fast {
-  animation-duration: 30s;
-}
-
-.marquee-track.normal {
-  animation-duration: 50s;
-}
-
-.marquee-track.slow {
-  animation-duration: 75s;
 }

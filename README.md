@@ -1,73 +1,13 @@
-# Welcome to your Lovable project
+# Volailles d’Or — site vitrine
 
-## Project info
+Refonte responsive en français du site fourni dans `JAESO24/golden-poultry-showcase`. Le projet conserve les photos, documents, services, événements et références du dépôt source, dans une interface éditoriale crème et vert profond.
 
-**URL**: https://lovable.dev/projects/4894540f-aa55-4294-a729-3c401cee9467
+## Démarrer
 
-## How can I edit this code?
+Le projet utilise React, TypeScript et Vite. Installez les dépendances verrouillées avec `npm ci`, puis démarrez Vite sur le port 3000 avec `npm run dev -- --host 0.0.0.0 --port 3000`.
 
-There are several ways of editing your application.
+## Contenu
 
-**Use Lovable**
+Le catalogue et les prix affichés sont repris des fichiers de la version initiale ; les tarifs sont indiqués comme à confirmer. Les idées et visuels de recettes inspirés de Coqivoire sont crédités sur le site et renvoient vers les fiches originales. Les coordonnées, documents PDF, galerie et photos de marque proviennent du dépôt importé.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/4894540f-aa55-4294-a729-3c401cee9467) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/4894540f-aa55-4294-a729-3c401cee9467) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+`SOURCE_NOTES.md` répertorie les sources publiques et les règles de provenance. `README.source.md` conserve le README inclus dans le dépôt initial. `public/manus-routes.json` déclare la route d’accueil pour le Preview WebDev.

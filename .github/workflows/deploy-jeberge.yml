@@ -9,11 +9,16 @@ concurrency:
   group: deploy-jeberge
   cancel-in-progress: false
 
+env:
+  CPANEL_HOST: https://host2.jeberge.com:2083
+  CPANEL_USER: volail50
+  WEBROOT: /home/volail50/public_html
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      HAS_FTP: ${{ secrets.FTP_PASSWORD != '' }}
+      HAS_TOKEN: ${{ secrets.CPANEL_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -25,18 +30,39 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      - name: Secrets FTP manquants
-        if: env.HAS_FTP != 'true'
-        run: echo "::warning::Ajoutez FTP_SERVER, FTP_USERNAME et FTP_PASSWORD dans Settings > Secrets and variables > Actions pour activer le déploiement."
+      - name: Jeton cPanel manquant
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::warning::Ajoutez le secret CPANEL_TOKEN (Settings > Secrets and variables > Actions) pour activer le déploiement sur volaillesdor.ci."
 
-      # N'envoie que les fichiers modifiés ; ne touche pas aux fichiers qu'il n'a pas déposés (php.ini, .user.ini…).
-      - name: Envoi FTPS vers public_html
-        if: env.HAS_FTP == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./dist/
-          server-dir: ./
+      # Envoie le site en zip via l'API cPanel puis le décompresse dans public_html (écrase les fichiers existants,
+      # ne touche pas à php.ini ni .user.ini).
+      # shortcut: les anciens fichiers de assets/ ne sont pas supprimés ; à nettoyer si le dossier grossit trop.
+      - name: Envoi vers public_html
+        if: env.HAS_TOKEN == 'true'
+        env:
+          AUTH: "cpanel ${{ env.CPANEL_USER }}:${{ secrets.CPANEL_TOKEN }}"
+        run: |
+          set -euo pipefail
+          (cd dist && zip -qr ../site.zip .)
+
+          curl -sSf -H "Authorization: $AUTH" -F "dir=$WEBROOT" -F "overwrite=1" -F "file-1=@site.zip" \
+            "$CPANEL_HOST/execute/Fileman/upload_files" | tee upload.json | jq -e '.status == 1 and .data.succeeded == 1' > /dev/null \
+            || { echo "::error::Échec de l'envoi"; cat upload.json; exit 1; }
+
+          fileop() {
+            curl -sSf -H "Authorization: $AUTH" --data-urlencode "sourcefiles=$2" --data-urlencode "destfiles=$3" \
+              --data "cpanel_jsonapi_version=2&cpanel_jsonapi_module=Fileman&cpanel_jsonapi_func=fileop&op=$1" \
+              "$CPANEL_HOST/json-api/cpanel"
+          }
+          fileop extract "$WEBROOT/site.zip" "$WEBROOT" | tee extract.json | jq -e '.cpanelresult.data[0].result == 1' > /dev/null \
+            || { echo "::error::Échec de la décompression"; cat extract.json; exit 1; }
+          fileop unlink "$WEBROOT/site.zip" "" > /dev/null
+
+      - name: Vérification du site en ligne
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          expected=$(grep -o 'assets/index-[^"]*\.js' dist/index.html)
+          curl -sSf https://volaillesdor.ci/ | grep -q "$expected" \
+            && echo "volaillesdor.ci sert bien la nouvelle version ($expected)" \
+            || { echo "::error::volaillesdor.ci ne sert pas la nouvelle version"; exit 1; }
+          curl -sSf -o /dev/null https://volaillesdor.ci/produits
